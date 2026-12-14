@@ -1,0 +1,12 @@
+# dotconfig — assembled env files contain decrypted secrets
+.env
+.env.*
+!.env.example
+
+# Astro / Node
+node_modules/
+dist/
+.astro/
+*.log
+
+.DS_Store

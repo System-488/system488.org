@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.git
+.env
+.env.*
+.DS_Store
+*.log
+config
+docs
+docker-*.yml
+scripts

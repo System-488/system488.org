@@ -1,0 +1,33 @@
+# Production Swarm stack. Deploy with scripts/deploy.sh (npm run deploy), which
+# builds the image and sets IMAGE_TAG.
+services:
+  web:
+    image: "system85:${IMAGE_TAG:?run scripts/deploy.sh}"
+    environment:
+      TZ: America/Los_Angeles
+    networks:
+      - caddy
+    deploy:
+      replicas: 1
+      placement:
+        # The image is built on the manager and is not in a registry.
+        constraints: [node.role == manager]
+      update_config:
+        order: start-first
+        failure_action: rollback
+      resources:
+        limits:
+          memory: 256M
+      labels:
+        # SITE_SCHEME is http until public DNS points here, because Caddy cannot
+        # get a certificate before that. Then change the three defaults to https:
+        # Caddy will get the certificates and redirect http to https itself.
+        caddy: "${SITE_SCHEME:-http}://system85.org"
+        caddy.encode: zstd gzip
+        caddy.reverse_proxy: "{{upstreams 4321}}"
+        caddy_1: "${SITE_SCHEME:-http}://www.system85.org"
+        caddy_1.redir: "${SITE_SCHEME:-http}://system85.org{uri}"
+
+networks:
+  caddy:
+    external: true
