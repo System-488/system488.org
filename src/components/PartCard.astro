@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Drawing from './Drawing.astro';
+const { part } = Astro.props as { part: CollectionEntry<'parts'> };
+---
+
+<a class="card" href={`/parts/${part.id}/`}>
+  <Drawing name={part.id} alt="" />
+  <h3>{part.data.title}</h3>
+  <p>{part.data.summary}</p>
+  {part.data.status === 'draft' && <p class="stamp">Draft</p>}
+</a>

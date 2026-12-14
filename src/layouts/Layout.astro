@@ -1,11 +1,16 @@
 ---
+import '../styles/site.css';
+import { sheets } from '../sheets';
+
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
 }
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const here = sheets.findLastIndex((s) => path.startsWith(s.href) && (s.href !== '/' || path === '/'));
 ---
 
 <!doctype html>
@@ -17,27 +22,50 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {description && <meta name="description" content={description} />}
-    <title>{title}</title>
+    <title>{title ? `${title} | System 85` : 'System 85: open, printable competition robots'}</title>
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="sheet">
+      <header>
+        <a class="brand" href="/"><img src="/brand/system85-blueprint-wordmark.svg" alt="System85 home" width="1224" height="306" /></a>
+        <nav aria-label="Main">
+          {
+            sheets.filter((s) => s.main).map((s) => (
+              <a href={s.href} aria-current={sheets[here] === s ? 'page' : undefined}>{s.label}</a>
+            ))
+          }
+        </nav>
+      </header>
+      <main id="main"><slot /></main>
+      <footer>
+        <div class="tb-logo"><img src="/brand/system85-blueprint-mark.svg" alt="" width="247" height="222" /></div>
+        <nav class="tb-index" aria-label="All pages">
+          <ol>
+            {
+              sheets.map((s) => (
+                <li><a href={s.href} aria-current={sheets[here] === s ? 'page' : undefined}>{s.label}</a></li>
+              ))
+            }
+          </ol>
+        </nav>
+        <div class="tb-who">
+          <p>
+            System 85 is run by the <a href="https://www.jointheleague.org/">League of Amazing Programmers</a>, a
+            nonprofit that teaches kids to program.
+          </p>
+          <p>
+            Part files are public domain (CC0). LEGO® is a trademark of the LEGO Group, which does not sponsor or
+            endorse this site.
+          </p>
+        </div>
+        <dl class="tb-cells">
+          <div><dt>Title</dt><dd>{title ?? 'System 85'}</dd></div>
+          <div><dt>Sheet</dt><dd>{here >= 0 ? `${here + 1} of ${sheets.length}` : '–'}</dd></div>
+          <div><dt>Units</dt><dd>mm</dd></div>
+          <div><dt>Status</dt><dd>Mockup, 14 Dec 2026</dd></div>
+        </dl>
+      </footer>
+    </div>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: light dark;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
-  }
-
-  body {
-    margin: 0;
-  }
-
-  main {
-    max-width: 45rem;
-    margin: 0 auto;
-    padding: 4rem 1.5rem;
-  }
-</style>

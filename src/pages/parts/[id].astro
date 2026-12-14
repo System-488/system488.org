@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Drawing from '../../components/Drawing.astro';
+import Views from '../../components/Views.astro';
+import Tbd from '../../components/Tbd.astro';
+import index from '../../drawings/index.json';
+
+export async function getStaticPaths() {
+  return (await getCollection('parts')).map((part) => ({ params: { id: part.id }, props: { part } }));
+}
+const { part } = Astro.props;
+const { title, summary, status, facts, hardware, prints, pieces, source } = part.data;
+const { Content } = await render(part);
+const notes = (await getCollection('notes')).filter((n) => n.data.parts.some((p) => p.id === part.id));
+
+// Number the pieces you can see in the drawing, unless there are too many to read.
+const d = (index as unknown as Record<string, { anchors: Record<string, unknown>; size: number[] }>)[part.id];
+const seen = pieces.filter((p) => d.anchors[p.id]);
+const numbered = seen.length > 1 && seen.length <= 12 ? seen : [];
+const size = d.size.join(' × ');
+---
+
+<Layout {title} description={summary}>
+  <div class="page-head">
+    {status === 'draft' && <p class="stamp">Draft</p>}
+    <h1>{title}</h1>
+    <p>{summary}</p>
+  </div>
+  <section class="split wide-left">
+    <Drawing name={part.id} eager callouts={numbered.map((p) => p.id)} alt={`Line drawing of the ${title.toLowerCase()}`} />
+    <div class="flow">
+      {
+        numbered.length > 0 && (
+          <table>
+            <thead><tr><th class="n">No.</th><th>Piece</th><th>Source</th></tr></thead>
+            <tbody>
+              {numbered.map((p, i) => (
+                <tr><td class="n">{i + 1}</td><td>{p.label}</td><td>{p.bought ? 'Buy' : 'Print'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      }
+      <dl class="spec">
+        <div><dt>Overall</dt><dd>{size} mm</dd></div>
+        {facts.filter((f) => f.label !== 'Size').map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+      </dl>
+      <div class="actions"><a class="button main" href={source}>Get the files on GitHub</a></div>
+    </div>
+  </section>
+  <section>
+    <h2>Views</h2>
+    <Views slug={part.id} {title} />
+  </section>
+  <section class="split">
+    <div class="flow prose"><Content /></div>
+    <div class="flow">
+      <h2>Files to print</h2>
+      <table>
+        <thead><tr><th>File</th><th>Notes</th></tr></thead>
+        <tbody>{prints.map((p) => <tr><td>{p.title}</td><td>{[p.set, p.note].filter(Boolean).join('. ')}</td></tr>)}</tbody>
+      </table>
+      <h2>Also needed</h2>
+      <ul>{hardware.map((h) => <li>{h}</li>)}</ul>
+      <h2>Design description and prompts</h2>
+      <p><Tbd>What the part must do, its constraints, and what we asked the AI</Tbd></p>
+      {notes.length > 0 && <h2>Design notes</h2>}
+      {notes.map((n) => <p><a href={`/notes/${n.id}/`}>{n.data.title}</a></p>)}
+    </div>
+  </section>
+</Layout>

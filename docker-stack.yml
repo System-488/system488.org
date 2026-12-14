@@ -19,14 +19,12 @@ services:
         limits:
           memory: 256M
       labels:
-        # SITE_SCHEME is http until public DNS points here, because Caddy cannot
-        # get a certificate before that. Then change the three defaults to https:
-        # Caddy will get the certificates and redirect http to https itself.
-        caddy: "${SITE_SCHEME:-http}://system85.org"
+        # Caddy gets the certificates for both names, and redirects http to https.
+        caddy: system85.org
         caddy.encode: zstd gzip
         caddy.reverse_proxy: "{{upstreams 4321}}"
-        caddy_1: "${SITE_SCHEME:-http}://www.system85.org"
-        caddy_1.redir: "${SITE_SCHEME:-http}://system85.org{uri}"
+        caddy_1: www.system85.org
+        caddy_1.redir: "https://system85.org{uri} permanent"
 
 networks:
   caddy:

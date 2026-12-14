@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PartCard from '../../components/PartCard.astro';
+import { groups } from '../../sheets';
+const parts = (await getCollection('parts')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Parts" description="Printable System 85 parts: robot bodies, grippers, camera mounts and frames.">
+  <div class="page-head">
+    <h1>Parts</h1>
+    <p>Printable pieces that fit the System 85 grid. Parts marked Draft have not been proven to fit yet.</p>
+  </div>
+  {
+    groups.map((g) => {
+      const list = parts.filter((p) => p.data.group === g.id);
+      return (
+        <section>
+          <h2>{g.label}</h2>
+          <div class={`cards fit n${Math.min(list.length, 3)}`}>{list.map((part) => <PartCard {part} />)}</div>
+        </section>
+      );
+    })
+  }
+  <section class="flow">
+    <h2>Parts from other people</h2>
+    <p>Projects tagged <code>system85</code> on GitHub will be listed here once someone has checked them. <a href="/share/">Share yours</a>.</p>
+  </section>
+</Layout>

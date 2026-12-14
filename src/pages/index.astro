@@ -1,10 +1,75 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import Drawing from '../components/Drawing.astro';
+import BuildCard from '../components/BuildCard.astro';
+import GridFigure from '../components/GridFigure.astro';
+import { donate } from '../sheets';
+
+const builds = (await getCollection('builds')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Layout title="System 85">
-  <main>
-    <h1>System 85</h1>
-    <p>Coming soon.</p>
-  </main>
+<Layout description="System 85 is an open standard for printable competition robots. Build one from motors, a board and a spool of filament, for about $120.">
+  <section class="hero">
+    <div>
+      <h1>Build a competition robot from motors, a board and a spool of filament</h1>
+      <p>Design the parts with AI. Print them at home or at school. The whole robot costs about $120, and every part fits everyone else’s.</p>
+      <div class="actions">
+        <a class="button main" href="/builds/">Start a build</a>
+        <a class="button" href="/agents/">Tell your AI about System 85</a>
+      </div>
+    </div>
+    <figure>
+      <Drawing name="cutebot-pro-caged" eager alt="Line drawing of a small two-wheeled robot inside a printed cage covered in pin holes" />
+      <figcaption>A Cutebot Pro, which you buy, inside a cage, which you print in one piece.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Three robots to start from</h2>
+    <div class="cards">{builds.map((build) => <BuildCard {build} />)}</div>
+  </section>
+
+  <section class="split">
+    <div class="flow">
+      <h2>Holes about 5 mm across, 8 mm apart</h2>
+      <p>That is the whole idea, and it is where the name comes from. It is the same grid LEGO Technic uses, so System 85 parts pin to each other and to the LEGO you already have.</p>
+      <p>Follow the grid and a few rules about walls and edges, and your part connects to everyone else’s.</p>
+      <p><a href="/standard/">Read the standard</a></p>
+    </div>
+    <GridFigure />
+  </section>
+
+  <section>
+    <h2>Describe a part, then print it</h2>
+    <div class="three">
+      <div>
+        <h3>You ask</h3>
+        <p class="ask">Make me a System 85 tray for a HuskyLens camera. It should pin to the front of my robot and leave the buttons free.</p>
+      </div>
+      <div>
+        <h3>Your AI reads the rules and draws it</h3>
+        <Drawing name="huskylens-tray" alt="Line drawing of a camera tray with a column of pin holes on each side" />
+      </div>
+      <div>
+        <h3>You print it</h3>
+        <p>One print, back face down, no supports. Drop the camera in, add two screws and pin it to the robot.</p>
+        <p class="more"><a href="/parts/huskylens-tray/">See this part</a></p>
+      </div>
+    </div>
+    <p class="more"><a href="/make/">How to make parts with AI</a></p>
+  </section>
+
+  <section class="split">
+    <div class="flow">
+      <h2>Put your robot on this site</h2>
+      <p>Tag your GitHub repository <code>system85</code>. We look for the tag, check the project, and link to it here. Your files stay in your repository.</p>
+      <p><a href="/share/">How sharing works</a></p>
+    </div>
+    <div class="flow">
+      <h2>Who is behind this</h2>
+      <p>The League of Amazing Programmers, a nonprofit that teaches kids to program. We think every student should have their own robot, and that competing should not depend on which kit a school can afford.</p>
+      <p><a href="/why/">Why we are doing it</a>, or <a href={donate}>donate</a></p>
+    </div>
+  </section>
 </Layout>

@@ -11,6 +11,23 @@ npm run build     # type check, then build to dist/
 npm start         # run the built site
 ```
 
+## Content
+
+Parts, builds and design notes are Markdown files in [src/content/](src/content/);
+[src/content.config.ts](src/content.config.ts) lists their fields. Text in a dashed
+box (`<Tbd>`) is still to be written or decided.
+
+The line drawings are generated from the 3D models in
+[cad-cam-models](https://github.com/League-Robotics/cad-cam-models), and committed.
+To redraw them (needs `uv` and OpenSCAD):
+
+```bash
+scripts/draw-parts.py ~/src/cad-cam-models             # all of them
+scripts/draw-parts.py ~/src/cad-cam-models tilt-table  # one part
+```
+
+To add a part, add its name to `PARTS` in that script too.
+
 ## Static and dynamic pages
 
 Pages are prerendered to static HTML by default. To render a page or endpoint on
@@ -34,19 +51,15 @@ npm run docker:local    # optional: try the production image on http://localhost
 npm run deploy          # build on swarm1 and update the stack
 ```
 
-This needs a Docker context named `swarm1`. Images are tagged with the commit
+This needs a Docker context named `swarm1`. Only committed files are built. Images are tagged with the commit
 date and hash. To go back to the previous version:
 
 ```bash
 docker --context swarm1 service rollback system85_web
 ```
 
-### Switching to HTTPS
-
-The site is served over plain HTTP until public DNS is ready, because Caddy
-cannot get a certificate before then. Once `system85.org` and `www.system85.org`
-resolve publicly to 134.199.185.97, change the `SITE_SCHEME` defaults in
-[docker-stack.yml](docker-stack.yml) from `http` to `https`, commit, and deploy.
+DNS for `system85.org` and `www.system85.org` points to 134.199.185.97. Caddy gets
+and renews the certificates, and redirects `http` and `www` to https://system85.org.
 
 ## Configuration
 

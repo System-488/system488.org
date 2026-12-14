@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Tbd from '../components/Tbd.astro';
+const rows = [
+  ['World Robot Olympiad', 'Opened to other hardware in 2026'],
+  ['RECF: Engage, Achieve, Inspire', 'VEX robots today. RECF has said it plans to allow 3D-printed parts.'],
+  ['FIRST, grades K–8', 'A new robot and build system for 2027–28, not shown yet'],
+  ['LEGO League', 'LEGO’s own season from 2027–28, using its own kits'],
+  ['VEX Robotics Competition', 'VEX hardware'],
+  ['FIRST Tech Challenge', 'Several suppliers’ parts, with a required control system'],
+];
+---
+
+<Layout title="Competitions" description="Which robotics competitions allow printed, open hardware.">
+  <div class="page-head">
+    <h1>Where you can compete</h1>
+    <p>Rules differ, and they are changing fast. This page will say which events allow open, printed robots and which builds are legal at each.</p>
+  </div>
+  <section>
+    <h2>Events</h2>
+    <p><Tbd>Every row needs checking against the current rulebook before this page is published</Tbd></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Event</th><th>Hardware</th><th>Legal builds</th></tr></thead>
+        <tbody>{rows.map(([a, b]) => <tr><td>{a}</td><td>{b}</td><td><Tbd>to be checked</Tbd></td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="flow">
+    <h2>If you run a competition</h2>
+    <p>Letting in open hardware means more teams can afford to enter, and no school is shut out because a supplier changed its mind.</p>
+    <p>System 85 robots are built from published designs, so an inspector can look up any part.</p>
+    <p><Tbd>Sample rule wording for organizers</Tbd></p>
+  </section>
+</Layout>

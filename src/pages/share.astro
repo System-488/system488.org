@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Tbd from '../components/Tbd.astro';
+const manifest = `# system85.yaml
+kind: part            # or build
+title: HuskyLens tray
+standard: draft
+connects:
+  - pin holes, 5 tall, both sides
+buy:
+  - 2 M3 x 8 screws
+print:
+  - { file: tray.stl, count: 1, supports: none }
+competitions: []
+licence: CC0-1.0`;
+---
+
+<Layout title="Share" description="Tag your GitHub project system85 and it can be listed here.">
+  <div class="page-head">
+    <h1>Share what you made</h1>
+    <p>Put it on GitHub and tag it <code>system85</code>. We will find it, check it and link to it.</p>
+  </div>
+  <section>
+    <div class="three">
+      <div><h3>Add the tag</h3><p>On your repository’s page, open the settings next to About and add the topic <code>system85</code>.</p></div>
+      <div><h3>Describe it</h3><p>Add a <code>system85.yaml</code> file that says what the project is, what it connects to and what to print.</p></div>
+      <div><h3>We check it</h3><p>Children use this site, so a person looks at every project before it is listed. <Tbd>who, and how often</Tbd></p></div>
+    </div>
+  </section>
+  <section class="split">
+    <div class="flow">
+      <h2>The description file</h2>
+      <p>This is what the site reads to list your project. Your files stay in your repository, and we link to them.</p>
+      <p><Tbd>Field names are a proposal</Tbd></p>
+    </div>
+    <pre>{manifest}</pre>
+  </section>
+  <section class="flow">
+    <h2>What helps other people most</h2>
+    <ol>
+      <li>Measurements and models of things you can buy. AI cannot work these out.</li>
+      <li>What the part is for, and the prompts you used.</li>
+      <li>Whether you printed it, and whether it fit.</li>
+      <li>The 3D files.</li>
+    </ol>
+  </section>
+</Layout>

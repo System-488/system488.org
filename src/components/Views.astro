@@ -1,0 +1,25 @@
+---
+// The three flat views of a part, at one scale, with overall sizes in mm.
+import index from '../drawings/index.json';
+import Drawing from './Drawing.astro';
+
+const { slug, title } = Astro.props as { slug: string; title: string };
+const all = index as unknown as Record<string, { mm: [number, number]; label?: string }>;
+const views = ['top', 'front', 'side'].map((v) => ({ name: `${slug}-${v}`, ...all[`${slug}-${v}`] }));
+const total = views.reduce((s, v) => s + v.mm[0], 0);
+---
+
+<div class="views" style={`max-width:calc(${total * 3.6}px + 10rem)`}>
+  {
+    views.map((v) => (
+      <figure style={`flex:${v.mm[0]} 1 0`}>
+        <div class="view">
+          <Drawing name={v.name} alt={`${title}, ${v.label?.toLowerCase()} view`} />
+          <span class="measure up"><b>{v.mm[1]}</b></span>
+          <span class="measure"><b>{v.mm[0]}</b></span>
+        </div>
+        <figcaption>{v.label}</figcaption>
+      </figure>
+    ))
+  }
+</div>

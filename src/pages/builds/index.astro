@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import BuildCard from '../../components/BuildCard.astro';
+const builds = (await getCollection('builds')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Builds" description="Complete competition robots, with code, parts, a shopping list and the prompts used to design them.">
+  <div class="page-head">
+    <h1>Builds</h1>
+    <p>Complete competition robots. Each one comes with its code, its parts, a shopping list and the prompts used to design it.</p>
+  </div>
+  <section>
+    <div class="cards">{builds.map((build) => <BuildCard {build} />)}</div>
+    <p class="more">Built your own? <a href="/share/">Add it to this page</a>.</p>
+  </section>
+</Layout>

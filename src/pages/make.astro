@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Tbd from '../components/Tbd.astro';
+const tree = `my-robot/
+  system85.yaml    what this is, and what it needs
+  DESIGN.md        each part's job, and prompts
+  code/            the robot's program
+  parts/           3D files, or links to them
+  bom.csv          what to buy and what to print`;
+---
+
+<Layout title="Make" description="How to design System 85 parts with AI, and how to package a robot so others can build it.">
+  <div class="page-head">
+    <h1>Make something new</h1>
+    <p>Describe the part you need. An AI that has read the System 85 rules can draw it, and you can print it the same day.</p>
+  </div>
+  <section class="split">
+    <div class="flow">
+      <h2>Design a part with AI</h2>
+      <ol>
+        <li>Measure what the part has to hold. Use calipers. AI cannot guess this.</li>
+        <li>Tell your AI what the part is for, what it attaches to, and to follow the System 85 rules at system85.org.</li>
+        <li>Ask for a picture from several sides before you print.</li>
+        <li>Print it, try it, and tell the AI exactly what did not fit.</li>
+        <li>Save the description and the prompts with the part.</li>
+      </ol>
+    </div>
+    <div class="flow">
+      <h2>A prompt to start with</h2>
+      <p class="ask">Read system85.org/llms.txt and follow its rules. Design a bracket that holds a 9 g servo and pins to a plate with System 85 holes. I measured the servo: [your sizes here]. Write it in OpenSCAD, show me four views, and tell me which face to print down.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Skills for your AI</h2>
+    <p>A skill is a set of instructions an AI agent follows. Download one and add it to your agent.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Skill</th><th>What it does</th><th>File</th></tr></thead>
+        <tbody>
+          <tr><td>Design a part</td><td>Turns a description and measurements into a printable part that follows the standard</td><td><Tbd>to be written</Tbd></td></tr>
+          <tr><td>Manage a build</td><td>Keeps the code, parts, shopping list and prompts for a robot together</td><td><Tbd>to be written</Tbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="split">
+    <div class="flow">
+      <h2>What goes in a build</h2>
+      <p>A build is one folder, usually a GitHub repository. It holds enough that someone else, or their AI, can make the same robot.</p>
+      <p>If a 3D file goes missing, an AI should be able to make it again from the description. That is why the description matters more than the file.</p>
+      <p><Tbd>File names are a proposal</Tbd></p>
+    </div>
+    <pre>{tree}</pre>
+  </section>
+</Layout>

@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 
 export DOCKER_CONTEXT="${DOCKER_CONTEXT:-swarm1}"
 
-if [ -n "$(git status --porcelain)" ]; then
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   echo "Uncommitted changes: commit first, so the image tag matches the code." >&2
   exit 1
 fi
@@ -15,5 +15,6 @@ IMAGE_TAG="$(git show -s --format=%cd --date=format:%Y%m%d)-$(git rev-parse --sh
 export IMAGE_TAG
 
 echo "Deploying system85:$IMAGE_TAG to $DOCKER_CONTEXT"
-docker build -f docker/Dockerfile -t "system85:$IMAGE_TAG" .
+# From the commit, not the folder, so untracked files stay out of the image.
+git archive HEAD | docker build -f docker/Dockerfile -t "system85:$IMAGE_TAG" -
 docker stack deploy --detach=false --resolve-image never -c docker-stack.yml system85

@@ -1,0 +1,39 @@
+---
+// A dimension line, for use inside an <svg>. Measures from (x1, y1) to (x2, y2),
+// which must be level or upright, and is drawn `offset` away from them
+// (negative: above, or to the left).
+interface Props {
+  x1: number; y1: number; x2: number; y2: number;
+  offset: number;
+  label: string;
+  size?: number;
+  gap?: number;
+}
+const { x1, y1, x2, y2, offset, label, size = 2, gap = 0.6 } = Astro.props;
+const level = y1 === y2;
+const s = Math.sign(offset);
+const a = size * 0.55;
+const w = a * 0.32;
+const [ax, ay, bx, by] = level ? [x1, y1 + offset, x2, y2 + offset] : [x1 + offset, y1, x2 + offset, y2];
+const over = size * 0.35 * s;
+const ext = level
+  ? `M${x1} ${y1 + gap * s}V${ay + over}M${x2} ${y2 + gap * s}V${by + over}`
+  : `M${x1 + gap * s} ${y1}H${ax + over}M${x2 + gap * s} ${y2}H${bx + over}`;
+const heads = level
+  ? `M${ax} ${ay}l${a} ${-w}v${2 * w}zM${bx} ${by}l${-a} ${-w}v${2 * w}z`
+  : `M${ax} ${ay}l${-w} ${a}h${2 * w}zM${bx} ${by}l${-w} ${-a}h${2 * w}z`;
+const mx = (ax + bx) / 2;
+const my = (ay + by) / 2;
+---
+
+<g class="dim">
+  <path class="thin" d={`${ext}M${ax} ${ay}L${bx} ${by}`} />
+  <path class="head" d={heads} />
+  {
+    level ? (
+      <text x={mx} y={my - size * 0.3} font-size={size} text-anchor="middle">{label}</text>
+    ) : (
+      <text x={mx - size * 0.35} y={my + size * 0.36} font-size={size} text-anchor="end">{label}</text>
+    )
+  }
+</g>

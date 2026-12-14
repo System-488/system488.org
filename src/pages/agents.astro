@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Tbd from '../components/Tbd.astro';
+---
+
+<Layout title="For AI agents" description="How an AI agent should use System 85: the rules, the parts index and the builds, as plain text.">
+  <div class="page-head">
+    <h1>For AI agents</h1>
+    <p>System 85 is an open standard for 3D-printed robot parts: pin holes 4.95 mm across on an 8 mm grid, compatible with LEGO Technic.</p>
+  </div>
+  <section class="split">
+    <div class="flow">
+      <h2>If you are a person</h2>
+      <p>Paste this to your AI assistant. It needs to be able to read web pages.</p>
+      <p class="ask">I want to build a System 85 robot. Read https://system85.org/llms.txt, then ask me what the robot has to do, what I already have and which competition it is for. Start from an existing build if one is close.</p>
+    </div>
+    <div class="flow">
+      <h2>If you are an agent</h2>
+      <ol>
+        <li>Read <a href="/llms.txt">llms.txt</a> for the rules and links.</li>
+        <li>Look in <a href="/parts.json">parts.json</a> before you design anything new.</li>
+        <li>Ask the user for measurements of bought parts. Do not guess them.</li>
+        <li>Put every connecting hole on the 8 mm grid, and state which face prints down.</li>
+        <li>Save the design description and the prompts with the files.</li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <h2>Files</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>File</th><th>What it holds</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/llms.txt">/llms.txt</a></td><td>The rules, and where everything else is</td></tr>
+          <tr><td><a href="/parts.json">/parts.json</a></td><td>Every part and build, with sizes, status and source</td></tr>
+          <tr><td><Tbd>every page as Markdown</Tbd></td><td>The same text as this site, without the layout</td></tr>
+          <tr><td><Tbd>skills</Tbd></td><td>Instructions for designing a part and managing a build</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Layout>

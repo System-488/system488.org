@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntries, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Drawing from '../../components/Drawing.astro';
+import Tbd from '../../components/Tbd.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('builds')).map((build) => ({ params: { id: build.id }, props: { build } }));
+}
+const { build } = Astro.props;
+const { title, summary, status, drawing, buy, print } = build.data;
+const { Content } = await render(build);
+const notes = await getEntries(build.data.notes);
+---
+
+<Layout {title} description={summary}>
+  <div class="page-head">
+    {status !== 'proven' && <p class="stamp">{status === 'planned' ? 'Planned' : 'Draft'}</p>}
+    <h1>{title}</h1>
+    <p>{summary}</p>
+  </div>
+  <section class="split wide-left">
+    {
+      drawing ? (
+        <figure>
+          <Drawing name={drawing} eager alt={`Line drawing of the ${title}`} />
+          <figcaption>The front caster is left out of the drawing.</figcaption>
+        </figure>
+      ) : (
+        <div class="undrawn">Not designed yet</div>
+      )
+    }
+    <div class="flow">
+      <Content />
+      <dl class="spec">
+        <div><dt>Total cost</dt><dd><Tbd>to be totalled</Tbd></dd></div>
+        <div><dt>Print time</dt><dd><Tbd>to be measured</Tbd></dd></div>
+        <div><dt>Legal at</dt><dd><Tbd>to be checked</Tbd></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="split">
+    <div>
+      <h2>Buy</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Price</th></tr></thead>
+        <tbody>{buy.map((b) => <tr><td>{b.item}</td><td>{b.price ?? <Tbd>price</Tbd>}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Print</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Files</th></tr></thead>
+        <tbody>
+          {print.map((p) => (
+            <tr><td>{p.item}</td><td>{p.part ? <a href={`/parts/${p.part.id}/`}>Part page</a> : <Tbd>to be published</Tbd>}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="split">
+    <div class="flow">
+      <h2>Code</h2>
+      <p><Tbd>Link to the program, and how to load it</Tbd></p>
+      <h2>Prompts</h2>
+      <p><Tbd>What we asked the AI for, and the constraints we gave it</Tbd></p>
+    </div>
+    {
+      notes.length > 0 && (
+        <div class="flow">
+          <h2>How we solved it</h2>
+          {notes.map((n) => <p><a href={`/notes/${n.id}/`}>{n.data.title}</a><br />{n.data.problem}</p>)}
+        </div>
+      )
+    }
+  </section>
+</Layout>

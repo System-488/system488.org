@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Drawing from '../components/Drawing.astro';
+import { donate } from '../sheets';
+---
+
+<Layout title="Why" description="Competitive robotics can be cheap, free and open.">
+  <div class="page-head">
+    <h1>Every student should have their own robot</h1>
+    <p>Competitive robotics can be cheap, free and open. One robot per student, for about $80 to $120, instead of one kit shared by a team.</p>
+  </div>
+  <section class="split">
+    <div class="flow">
+      <h2>Kits decide who gets to compete</h2>
+      <p>A classroom kit from the big robotics programs costs hundreds of dollars, and it only works with more of the same. When a company changes its plans, schools are left holding parts with nowhere to use them.</p>
+      <p>Motors, sensors and controller boards are cheap. What you pay for in a kit is mostly the plastic that holds them together, and a printer can make that.</p>
+    </div>
+    <div class="flow">
+      <h2>AI makes this possible now</h2>
+      <p>Designing a part used to mean learning CAD first. Now a student can describe what they need, print what comes back, see what is wrong and ask again.</p>
+      <p>A student with AI, some motors and a spool of filament can build more than a kit allows. We want them to share how they did it, including the prompts.</p>
+    </div>
+  </section>
+  <section class="split">
+    <Drawing name="nezha-gripper" alt="Line drawing of a two-wheeled robot with a gripper on the front" />
+    <div class="flow">
+      <h2>What we are building</h2>
+      <ul>
+        <li><a href="/standard/">A standard</a>, so parts from different people fit together.</li>
+        <li><a href="/builds/">Complete robots</a> anyone can copy, with their code and parts lists.</li>
+        <li><a href="/parts/">An index of parts</a>, ours and other people’s.</li>
+        <li><a href="/make/">Instructions for AI</a>, so it can design parts that follow the rules.</li>
+      </ul>
+      <p>System 85 is free to use and free to change. If you run a competition, <a href="/competitions/">here is the case for letting it in</a>. If you want to help pay for it, <a href={donate}>donate to the League</a>.</p>
+    </div>
+  </section>
+</Layout>

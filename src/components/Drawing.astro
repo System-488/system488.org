@@ -1,0 +1,63 @@
+---
+// A generated line drawing (scripts/draw-parts.py), optionally with numbered
+// callouts pointing at its pieces.
+import index from '../drawings/index.json';
+
+interface Props {
+  name: string;
+  alt: string;
+  callouts?: string[];
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, callouts = [], eager = false, class: cls } = Astro.props;
+
+const files = import.meta.glob<string>('../drawings/*.svg', { query: '?url', import: 'default', eager: true });
+const src = files[`../drawings/${name}.svg`];
+const d = (index as Record<string, { w: number; h: number; anchors: Record<string, number[] | null> }>)[name];
+if (!src || !d) throw new Error(`No drawing called ${name}: run scripts/draw-parts.py`);
+
+// Balloons go down whichever side their piece is nearer, spaced so they
+// never overlap.
+const R = 22;
+const M = callouts.length ? 80 : 0;
+const spots = callouts
+  .map((id, i) => ({ n: i + 1, at: d.anchors[id] }))
+  .filter((c): c is { n: number; at: number[] } => Boolean(c.at));
+const balloons = [false, true].flatMap((onRight) => {
+  const side = spots.filter((c) => c.at[0] > d.w / 2 === onRight).sort((a, b) => a.at[1] - b.at[1]);
+  let last = -Infinity;
+  const placed = side.map((c) => {
+    const y = Math.max(c.at[1], last + R * 2.6, R);
+    last = y;
+    return { ...c, x: onRight ? d.w + M - R - 2 : -M + R + 2, y, onRight };
+  });
+  const over = Math.max(0, last - (d.h - R));
+  return placed.map((c) => ({ ...c, y: c.y - over }));
+});
+---
+
+<div class:list={['drawing', cls]} style={`aspect-ratio:${d.w + 2 * M}/${d.h}`}>
+  <img
+    {src}
+    {alt}
+    width={d.w}
+    height={d.h}
+    loading={eager ? 'eager' : 'lazy'}
+    style={M ? `margin-inline:${(100 * M) / (d.w + 2 * M)}%;width:${(100 * d.w) / (d.w + 2 * M)}%` : undefined}
+  />
+  {
+    balloons.length > 0 && (
+      <svg viewBox={`${-M} 0 ${d.w + 2 * M} ${d.h}`} aria-hidden="true">
+        {balloons.map((c) => (
+          <g>
+            <path class="thin" d={`M${c.x + (c.onRight ? -R : R)} ${c.y}L${c.at[0]} ${c.at[1]}`} />
+            <circle class="head" cx={c.at[0]} cy={c.at[1]} r="4.5" />
+            <circle class="balloon" cx={c.x} cy={c.y} r={R} />
+            <text x={c.x} y={c.y + 9} font-size="26" text-anchor="middle">{c.n}</text>
+          </g>
+        ))}
+      </svg>
+    )
+  }
+</div>

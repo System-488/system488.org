@@ -1,0 +1,27 @@
+---
+import { getCollection, getEntries, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Drawing from '../../components/Drawing.astro';
+import HoleSection from '../../components/HoleSection.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('notes')).map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+const parts = await getEntries(note.data.parts);
+---
+
+<Layout title={note.data.title} description={note.data.problem}>
+  <div class="page-head">
+    <h1>{note.data.title}</h1>
+    <p>{note.data.problem}</p>
+  </div>
+  <section class="split">
+    <div class="flow">
+      <Content />
+      <p>Used in: {parts.map((p, i) => <>{i > 0 && ', '}<a href={`/parts/${p.id}/`}>{p.data.title}</a></>)}</p>
+    </div>
+    {note.id === 'tapered-holes' ? <HoleSection /> : <Drawing name={parts[0].id} alt={`Line drawing of the ${parts[0].data.title}`} />}
+  </section>
+</Layout>

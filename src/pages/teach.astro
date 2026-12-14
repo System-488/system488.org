@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Tbd from '../components/Tbd.astro';
+const ladder = [
+  ['Edison', 'First programs on a ready-made robot', undefined],
+  ['Cutebot Pro', 'Accurate driving, then printed add-ons', '/builds/cutebot-pro-cute-cage/'],
+  ['Nezha', 'Building a robot from motors, plates and a gripper', '/builds/nezha-gripper/'],
+  ['XRP in a printed body', 'Designing your own robot, in Python', '/builds/xrp-body/'],
+  ['FTC or FRC', 'Team robots in metal', undefined],
+] as const;
+---
+
+<Layout title="Teach" description="Running a robotics class with one robot per student.">
+  <div class="page-head">
+    <h1>Teach with System 85</h1>
+    <p>One robot per student, at a cost you know before you start.</p>
+  </div>
+  <section>
+    <h2>From first robot to team robot</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="n">Step</th><th>Robot</th><th>What students learn</th></tr></thead>
+        <tbody>
+          {ladder.map(([robot, what, href], i) => (
+            <tr><td class="n">{i + 1}</td><td>{href ? <a {href}>{robot}</a> : robot}</td><td>{what}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="three">
+    <div><h3>What it costs</h3><p>The goal is $80 to $120 per student, reused every year. <Tbd>class set price list</Tbd></p></div>
+    <div><h3>What to print, and when</h3><p>Print the robot bodies before the first class, and leave the printer free for what students design. <Tbd>print times for a class of 10</Tbd></p></div>
+    <div><h3>Lessons</h3><p>The League’s competitive robotics course is free to use. <a href="https://curriculum.jointheleague.org/Microbit-Competitive-Robotics/">Open the curriculum</a></p></div>
+  </section>
+</Layout>

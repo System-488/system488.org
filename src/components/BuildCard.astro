@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Drawing from './Drawing.astro';
+import Tbd from './Tbd.astro';
+const { build } = Astro.props as { build: CollectionEntry<'builds'> };
+const { title, summary, status, drawing } = build.data;
+---
+
+<a class="card build" href={`/builds/${build.id}/`}>
+  {drawing ? <Drawing name={drawing} alt="" /> : <div class="undrawn">Not designed yet</div>}
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  <dl class="spec">
+    <div><dt>Cost</dt><dd><Tbd>to be totalled</Tbd></dd></div>
+    <div><dt>Legal at</dt><dd><Tbd>to be checked</Tbd></dd></div>
+  </dl>
+  {status !== 'proven' && <p class="stamp">{status === 'planned' ? 'Planned' : 'Draft'}</p>}
+</a>

@@ -1,0 +1,28 @@
+---
+// One pin hole, cut through the middle. 1 unit = 1 mm. The bed face is at the bottom.
+import Dim from './Dim.astro';
+const id = 'hatch';
+// right-hand wall: counterbore, bore, 1 mm cone, counterbore
+const wall = (s: number) => `M${4 + s * 3.2} 0V.89H${4 + s * 2.475}V5.71L${4 + s * 3.2} 6.71V7.6H${4 + s * 6.8}V0z`;
+---
+
+<svg class="figure" viewBox="-8 -5 28.5 17.5" role="img"
+  aria-label="Cross-section of a pin hole: 6.4 mm wide at each face, 4.95 mm in the middle, with a 1 mm cone on the face that prints against the bed.">
+  <defs>
+    <pattern id={id} width=".9" height=".9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V.9" stroke="currentColor" stroke-width=".05" />
+    </pattern>
+  </defs>
+  <path class="object" d={wall(1)} style={`fill:url(#${id})`} />
+  <path class="object" d={wall(-1)} style={`fill:url(#${id})`} />
+  <path class="thin" d="M.8 0H7.2M1.525 .89H6.475M1.525 5.71H6.475M.8 6.71H7.2M.8 7.6H7.2" />
+  <path class="centre" d="M4 -1.2V8.8" />
+  <path class="thin" d="M-5 7.95H13" /><text x="13.4" y="8.2" font-size=".95">printer bed</text>
+  <Dim x1={0.8} y1={0} x2={7.2} y2={0} offset={-2.6} gap={0.4} label="6.4" size={1.1} />
+  <Dim x1={1.525} y1={8} x2={6.475} y2={8} offset={2.6} gap={0.5} label="4.95" size={1.1} />
+  <Dim x1={-2.8} y1={0} x2={-2.8} y2={7.6} offset={-2.6} gap={0.4} label="7.6" size={1.1} />
+  <path class="thin" d="M11.2 0H12.6M11.2 .89H12.6M12.1 -1.2V0M12.1 .89V2.1M11.2 5.71H12.6M11.2 6.71H12.6M12.1 4.5V5.71M12.1 6.71V7.4" />
+  <path class="head" d="M12.1 0l-.18 -.6h.36zM12.1 .89l-.18 .6h.36zM12.1 5.71l-.18 -.6h.36zM12.1 6.71l-.18 .6h.36z" />
+  <text x="13.4" y=".85" font-size="1.1">0.89</text>
+  <text x="13.4" y="6.5" font-size="1.1">1.0 cone</text>
+</svg>
