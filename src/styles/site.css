@@ -178,10 +178,9 @@ figure figcaption { margin-top: .6rem; color: var(--soft); max-width: 50ch; }
 .viewer { position: sticky; top: 1rem; }
 .stage { position: relative; aspect-ratio: 5/4; display: grid; place-items: center; }
 .stage > .drawing { width: 88%; max-height: 100%; }
-.stage canvas, .stage > svg { position: absolute; inset: 0; }
+.stage canvas { position: absolute; inset: 0; }
 .stage canvas { cursor: grab; }
 .stage canvas:active { cursor: grabbing; }
-.stage > svg { width: 100%; height: 100%; pointer-events: none; }
 .viewer-tools { display: flex; align-items: center; gap: .5rem; margin-top: .8rem; visibility: hidden; color: var(--soft); }
 .viewer-tools span { margin-right: auto; }
 .viewer-tools button { font: inherit; color: var(--ink); background: var(--paper); border: var(--line); padding: .1rem .7rem; min-height: 2.2rem; min-width: 2.2rem; cursor: pointer; }
@@ -189,7 +188,8 @@ figure figcaption { margin-top: .6rem; color: var(--soft); max-width: 50ch; }
 .viewer-tools button:disabled { color: var(--soft); border-color: var(--rule); cursor: default; }
 .live .stage > .drawing { display: none; }
 .live .viewer-tools { visibility: visible; }
-.stage .on .balloon { fill: var(--ink); }
-.stage .on text { fill: var(--paper); }
+/* Piece numbers go with the labels on the static drawing, not the 3D view. */
+.live .n, .loading .n, .loading .drawing svg { display: none; }
+.live tr[data-piece] { cursor: pointer; }
 tr.on td { background: var(--ink); color: var(--paper); }
 @media (max-width: 60rem) { .viewer { position: static; } }

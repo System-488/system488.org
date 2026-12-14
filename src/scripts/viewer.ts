@@ -1,9 +1,9 @@
 // The 3D view of a part, drawn as a line drawing: white faces, ink edges with
-// hidden lines removed, a heavier outline, and numbered balloons that follow
-// the pieces. Models come from scripts/draw-parts.py (see pack there).
+// hidden lines removed, and a heavier outline. Pointing at a piece highlights it
+// and its table row; clicking keeps it highlighted. Models come from scripts/draw-parts.py (see pack there).
 import {
   BufferAttribute, BufferGeometry, Color, DoubleSide, InstancedBufferAttribute, InstancedBufferGeometry,
-  LinearFilter, Mesh, MeshBasicMaterial, NearestFilter, OrthographicCamera, PlaneGeometry, Raycaster, Scene,
+  LinearFilter, Mesh, MeshBasicMaterial, NearestFilter, OrthographicCamera, PlaneGeometry, Scene,
   ShaderMaterial, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -20,18 +20,12 @@ interface Piece {
   mesh: Mesh<BufferGeometry, MeshBasicMaterial>;
   idMaterial: ShaderMaterial;
   row: HTMLElement | null;
-  // the callout: the spot on the piece it points at, and where the balloon is
-  spot: Vector3 | null;
-  right: boolean;
-  y: number;
-  el: SVGGElement | null;
 }
 
 const PAPER = new Color(0xffffff);
 const TINT = new Color(0xd9d9d9);
 const INK = new Color(0x111111);
 const ID_WIDTH = 280; // pixels across the small picture used to find visible pieces
-const SVG = 'http://www.w3.org/2000/svg';
 
 async function load(url: string) {
   const res = await fetch(url);
@@ -181,7 +175,7 @@ export async function start(root: HTMLElement) {
     edges.push(line);
     scene.add(mesh, line);
     const row = root.querySelector<HTMLElement>(`[data-piece="${p.id}"]`);
-    return { id: p.id, mesh, idMaterial: flat(i + 1), row, spot: null, right: false, y: NaN, el: null };
+    return { id: p.id, mesh, idMaterial: flat(i + 1), row };
   });
 
   // The outline: ink wherever the paper is within a pixel or so of the part.
@@ -218,6 +212,7 @@ export async function start(root: HTMLElement) {
   // A small picture of which piece is in front at each point.
   const ids = new WebGLRenderTarget(1, 1, { minFilter: NearestFilter, magFilter: NearestFilter });
   let idPixels = new Uint8Array(4);
+  let idsRead = false;
 
   const controls = new OrbitControls(camera, canvas);
   controls.enablePan = false;
@@ -229,133 +224,50 @@ export async function start(root: HTMLElement) {
   canvas.style.touchAction = 'pan-y';
   canvas.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) e.stopImmediatePropagation(); }, { capture: true });
 
-  const overlay = document.createElementNS(SVG, 'svg');
-  overlay.setAttribute('aria-hidden', 'true');
-  const numbered = pieces.filter((p) => p.row);
-  for (const p of numbered) {
-    p.el = document.createElementNS(SVG, 'g');
-    p.el.innerHTML = '<path class="thin"/><circle class="head" r="2.5"/><circle class="balloon"/><text text-anchor="middle"></text>';
-    p.el.lastElementChild!.textContent = p.row!.dataset.number!;
-    overlay.append(p.el);
-  }
-
   let active: Piece | null = null;
   function highlight(p: Piece | null) {
     if (p === active) return;
     for (const [q, on] of [[active, false], [p, true]] as const) {
       q?.row?.classList.toggle('on', on);
-      q?.el?.classList.toggle('on', on);
       q?.mesh.material.color.copy(on ? TINT : PAPER);
     }
     active = p;
     draw();
   }
-  for (const p of numbered) {
-    p.row!.addEventListener('pointerenter', () => highlight(p));
-    p.row!.addEventListener('pointerleave', () => highlight(null));
-  }
-  canvas.addEventListener('pointermove', (e) => {
-    if (e.buttons || e.pointerType === 'touch') return;
+  function pieceAt(e: MouseEvent) {
+    if (!idsRead) renderer.readRenderTargetPixels(ids, 0, 0, ids.width, ids.height, idPixels);
+    idsRead = true;
     const b = canvas.getBoundingClientRect();
     const x = Math.floor(((e.clientX - b.left) / b.width) * ids.width);
     const y = Math.floor((1 - (e.clientY - b.top) / b.height) * ids.height);
     const p = pieces[idPixels[(y * ids.width + x) * 4] - 1];
-    highlight(p?.row ? p : null);
+    return p?.row ? p : null;
+  }
+  // A click keeps a piece highlighted; pointing at another shows that one meanwhile.
+  let chosen: Piece | null = null;
+  const choose = (p: Piece | null) => {
+    chosen = p === chosen ? null : p;
+    highlight(chosen);
+  };
+  for (const p of pieces) {
+    p.row?.addEventListener('pointerenter', () => highlight(p));
+    p.row?.addEventListener('pointerleave', () => highlight(chosen));
+    p.row?.addEventListener('click', () => choose(p));
+  }
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.buttons || e.pointerType === 'touch') return;
+    highlight(pieceAt(e) ?? chosen);
   });
-  canvas.addEventListener('pointerleave', () => highlight(null));
+  canvas.addEventListener('pointerleave', () => highlight(chosen));
+  // The end of a drag is also a click; only count those that stayed put.
+  let down = [0, 0];
+  canvas.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
+  canvas.addEventListener('click', (e) => {
+    if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) choose(pieceAt(e));
+  });
 
   let width = 0;
   let height = 0;
-  const ray = new Raycaster();
-  const v = new Vector3();
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // For each piece, the point furthest inside its visible patch, and how far in it is.
-  function visibleSpots() {
-    const W = ids.width;
-    const H = ids.height;
-    renderer.readRenderTargetPixels(ids, 0, 0, W, H, idPixels);
-    const depth = new Uint16Array(W * H);
-    const best = pieces.map(() => ({ x: 0, y: 0, r: 0 }));
-    const id = (i: number) => idPixels[i * 4];
-    for (let y = 1; y < H - 1; y++)
-      for (let x = 1; x < W - 1; x++) {
-        const i = y * W + x;
-        const n = id(i);
-        if (n) depth[i] = 1 + Math.min(...[i - 1, i - W - 1, i - W, i - W + 1].map((j) => (id(j) === n ? depth[j] : 0)));
-      }
-    for (let y = H - 2; y > 0; y--)
-      for (let x = W - 2; x > 0; x--) {
-        const i = y * W + x;
-        const n = id(i);
-        if (!n) continue;
-        depth[i] = Math.min(depth[i], 1 + Math.min(...[i + 1, i + W - 1, i + W, i + W + 1].map((j) => (id(j) === n ? depth[j] : 0))));
-        const b = best[n - 1];
-        if (b && depth[i] > b.r) Object.assign(b, { x, y, r: depth[i] });
-      }
-    return { best, depth, id };
-  }
-
-  function placeBalloons() {
-    const { best, depth, id } = visibleSpots();
-    pieces.forEach((p, i) => {
-      if (!p.el) return;
-      const b = best[i];
-      // Keep pointing at the same spot while it is still a good one, so the
-      // line doesn't jump about as the part turns.
-      if (p.spot && b.r) {
-        v.copy(p.spot).project(camera);
-        const at = Math.floor((v.y / 2 + 0.5) * ids.height) * ids.width + Math.floor((v.x / 2 + 0.5) * ids.width);
-        if (id(at) === i + 1 && depth[at] >= Math.max(2, b.r * 0.4)) return;
-      }
-      p.spot = null;
-      if (b.r < 2) return;
-      ray.setFromCamera(new Vector2(((b.x + 0.5) / ids.width) * 2 - 1, ((b.y + 0.5) / ids.height) * 2 - 1), camera);
-      p.spot = ray.intersectObject(p.mesh)[0]?.point.clone() ?? null;
-    });
-
-    const R = width < 480 ? 11 : 14;
-    const shown = numbered.filter((p) => p.spot).map((p) => {
-      v.copy(p.spot!).project(camera);
-      const x = (v.x / 2 + 0.5) * width;
-      const y = (0.5 - v.y / 2) * height;
-      // change sides only once the piece is clearly across the middle
-      const was = !Number.isNaN(p.y);
-      p.right = was ? (p.right ? x > width * 0.44 : x > width * 0.56) : x > width / 2;
-      return { p, x, y };
-    });
-    let moving = false;
-    for (const right of [false, true]) {
-      const side = shown.filter((s) => s.p.right === right).sort((a, b) => a.y - b.y);
-      const step = Math.min(R * 2.5, (height - 2 * R - 4) / Math.max(1, side.length - 1));
-      const ys: number[] = [];
-      side.forEach((s, i) => ys.push(Math.max(s.y, R + 2, i ? ys[i - 1] + step : 0)));
-      for (let i = side.length - 1, floor = height - R - 2; i >= 0; i--, floor = ys[i + 1] - step) ys[i] = Math.min(ys[i], floor);
-      side.forEach(({ p, x, y }, i) => {
-        const fresh = Number.isNaN(p.y) || p.el!.dataset.right !== String(right);
-        p.y = fresh || calm ? ys[i] : p.y + (ys[i] - p.y) * 0.3;
-        if (Math.abs(p.y - ys[i]) > 0.5) moving = true;
-        p.el!.dataset.right = String(right);
-        const bx = right ? width - R - 2 : R + 2;
-        const [line, dot, ring, text] = p.el!.children;
-        line.setAttribute('d', `M${bx + (right ? -R : R)} ${p.y}L${x} ${y}`);
-        dot.setAttribute('cx', String(x));
-        dot.setAttribute('cy', String(y));
-        ring.setAttribute('cx', String(bx));
-        ring.setAttribute('cy', String(p.y));
-        ring.setAttribute('r', String(R));
-        text.setAttribute('x', String(bx));
-        text.setAttribute('y', String(p.y + R * 0.4));
-        text.setAttribute('font-size', String(R * 1.2));
-      });
-    }
-    for (const p of numbered) {
-      p.el!.style.display = p.spot ? '' : 'none';
-      if (!p.spot) p.y = NaN;
-    }
-    return moving;
-  }
-
   let queued = false;
   function draw() {
     if (queued) return;
@@ -390,7 +302,7 @@ export async function start(root: HTMLElement) {
     renderer.clear();
     renderer.render(outlineScene, camera);
     renderer.render(scene, camera);
-    if (placeBalloons()) draw();
+    idsRead = false;
   }
 
   function resize() {
@@ -403,10 +315,8 @@ export async function start(root: HTMLElement) {
     mask.setSize(width * ratio, height * ratio);
     ids.setSize(ID_WIDTH, Math.round((ID_WIDTH * height) / width));
     idPixels = new Uint8Array(ids.width * ids.height * 4);
-    overlay.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    // The part fits whichever way it is turned, with room at the sides for balloons.
-    const margin = numbered.length ? 44 : 0;
-    const perPixel = (head.radius * 2.04) / Math.min(height, width - 2 * margin);
+    // The part fits whichever way it is turned.
+    const perPixel = (head.radius * 2.04) / Math.min(height, width);
     camera.right = (width / 2) * perPixel;
     camera.top = (height / 2) * perPixel;
     camera.left = -camera.right;
@@ -456,7 +366,7 @@ export async function start(root: HTMLElement) {
   controls.update();
   resize();
   render();
-  stage.append(canvas, overlay);
+  stage.append(canvas);
   new ResizeObserver(resize).observe(stage);
   root.classList.add('live');
 }

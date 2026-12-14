@@ -33,7 +33,7 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
             <thead><tr><th class="n">No.</th><th>Piece</th><th>Source</th></tr></thead>
             <tbody>
               {numbered.map((p, i) => (
-                <tr data-piece={p.id} data-number={i + 1}><td class="n">{i + 1}</td><td>{p.label}</td><td>{p.bought ? 'Buy' : 'Print'}</td></tr>
+                <tr data-piece={p.id}><td class="n">{i + 1}</td><td>{p.label}</td><td>{p.bought ? 'Buy' : 'Print'}</td></tr>
               ))}
             </tbody>
           </table>

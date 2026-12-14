@@ -1,7 +1,7 @@
 ---
 // The main picture of a part: a drawing that becomes a 3D view once it loads.
 // Wraps the parts table too (the slot), so rows and pieces can highlight each other:
-// rows need data-piece and data-number.
+// rows need data-piece.
 import Drawing from './Drawing.astro';
 
 interface Props {
@@ -35,13 +35,15 @@ if (!model) throw new Error(`No model called ${name}: run scripts/draw-parts.py`
     'part-view',
     class extends HTMLElement {
       async connectedCallback() {
-        // If anything here fails, the drawing stays.
+        // If anything here fails, the drawing stays, with its numbers.
+        this.classList.add('loading');
         try {
           const { start } = await import('../scripts/viewer');
           await start(this);
         } catch (e) {
           console.warn('3D view not available:', e);
         }
+        this.classList.remove('loading');
       }
     },
   );
