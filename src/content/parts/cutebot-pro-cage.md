@@ -1,6 +1,6 @@
 ---
 title: Cutebot Pro cage
-summary: A LEGO cage around the ELECFREAKS Cutebot Pro. It gives the robot flat pin-hole surfaces on the top, the sides, the front and the back, and a front mount for a ball caster or a gripper.
+summary: A cage around the ELECFREAKS Cutebot Pro. It gives the robot flat pin-hole surfaces on the top, the sides, the front and the back, and a front mount for a ball caster or a gripper.
 group: robots
 order: 10
 status: draft
@@ -12,11 +12,11 @@ facts:
 - label: Mounts with
   value: 8 M3 screws into the robot's own bosses
 - label: Joins with
-  value: LEGO Technic pins on one 8 mm grid
+  value: Friction pins on one 8 mm grid
 hardware:
 - 8 M3 × 6 socket-head screws
-- 85 LEGO friction pins, 2 studs long
-- A LEGO EV3 ball caster, in place of the robot's own casters
+- 85 friction pins, 2 units long
+- An EV3 ball caster, in place of the robot's own casters
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/cutebot_cage.scad
 pieces:
 - id: nose
@@ -66,8 +66,8 @@ pieces:
   label: Front deck
   note: With an opening over the micro:bit, so it still lifts out
 - id: pins
-  label: LEGO pins
-  note: 85, 2 studs long
+  label: Friction pins
+  note: 85, 2 units long
   bought: true
 - id: screws
   label: M3 screws
@@ -133,15 +133,15 @@ prints:
 
 ## How it works
 
-The cage is a ring of LEGO pin-hole walls around the Cutebot Pro, with flat decks on top. It gives you surfaces to attach things to in every direction: decks over the wheels and in front of the micro:bit, skirts on the sides, a rear bulkhead, and a full-width front wall.
+The cage is a ring of pin-hole walls around the Cutebot Pro, with flat decks on top. It gives you surfaces to attach things to in every direction: decks over the wheels and in front of the micro:bit, skirts on the sides, a rear bulkhead, and a full-width front wall.
 
-Every boss and hole on the Cutebot Pro sits on one 8 mm grid, and its two decks are two grid units apart. So the whole cage is built on a single 3D grid of LEGO cells, and every piece pins to its neighbours with ordinary 2-stud Technic pins.
+Every boss and hole on the Cutebot Pro sits on one 8 mm grid, and its two decks are two grid units apart. So the whole cage is built on a single 3D grid of cells, and every piece pins to its neighbours with ordinary 2-unit friction pins.
 
 Four pieces screw straight onto the robot's own M3 bosses. The nose and the two lobes go on the lower deck, and the two rails go on the upper deck. Each screw sits in a half-height cell, so the screw head is below the top of the piece. Nothing else is built on top of a screw.
 
 The middle of the robot stays open from the upper deck up. You can still change the battery without taking the cage off. The front deck has an opening over the micro:bit, so the micro:bit still lifts out, and the front wall has windows in front of the headlights.
 
-Take the robot's own casters off. A LEGO EV3 ball caster pins into the bottom row of the front wall. The [geared gripper](/parts/gripper/)'s 9 g frame pins into the same row.
+Take the robot's own casters off. An EV3 ball caster pins into the bottom row of the front wall. The [geared gripper](/parts/gripper/)'s 9 g frame pins into the same row.
 
 This is a draft. It was designed from a 3D scan of the robot, so check the fit on your own robot before you print the whole set.
 

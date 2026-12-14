@@ -8,9 +8,9 @@ buy:
   - { item: ELECFREAKS Nezha brick and micro:bit }
   - { item: 2 Nezha motors and 2 wheels }
   - { item: 9 g micro servo }
-  - { item: "LEGO axle, 3 studs long" }
-  - { item: LEGO EV3 ball caster }
-  - { item: "LEGO friction pins, 2 studs long" }
+  - { item: "Cross axle, 3 units long" }
+  - { item: EV3 ball caster }
+  - { item: "Friction pins, 2 units long" }
 print:
   - { item: "2 plates, 11 × 19 holes" }
   - { item: "Gripper: frame, block, caster post, 2 gear arms, a pair of jaws", part: gripper }

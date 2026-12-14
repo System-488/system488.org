@@ -6,7 +6,7 @@ import Tbd from '../components/Tbd.astro';
 
 const sizes = [
   ['Grid', '8 mm', 'Centre to centre, in all three directions'],
-  ['Pin hole, nominal', '4.8 mm', 'The LEGO Technic size'],
+  ['Pin hole, nominal', '4.8 mm', 'The size the pins are made for'],
   ['Pin hole, as drawn', '4.95 mm', 'Printed holes come out tight, so draw them slightly larger'],
   ['Wide part of the hole', '6.4 mm, 0.89 mm deep', 'At each face, for the collar of the pin'],
   ['Cone on the bed face', '1 mm tall', 'So the hole prints without support'],
@@ -19,7 +19,7 @@ const sizes = [
 <Layout title="Standard" description="The System 85 standard: pin holes 5 mm across on an 8 mm grid, and the rules that make parts fit together.">
   <div class="page-head">
     <h1>The standard</h1>
-    <p>A System 85 part has pin holes about 5 mm across, on an 8 mm grid. If yours does too, it connects to everyone else’s and to LEGO Technic.</p>
+    <p>A System 85 part has pin holes about 5 mm across, on an 8 mm grid. If yours does too, it connects to everyone else’s.</p>
   </div>
   <section>
     <h2>The grid</h2>
@@ -36,7 +36,7 @@ const sizes = [
     <div class="flow">
       <h2>The hole</h2>
       <p>The hole is wider at each face, where the collar of the pin sits. On the face that prints against the bed, a short cone replaces the step.</p>
-      <p>A LEGO hole is 4.8 mm. We draw ours at 4.95 mm, because printed holes come out a little tight. Printers vary, so print a test piece first. <Tbd>gauge print</Tbd></p>
+      <p>The pins are made for a 4.8 mm hole. We draw ours at 4.95 mm, because printed holes come out a little tight. Printers vary, so print a test piece first. <Tbd>gauge print</Tbd></p>
       <p><a href="/notes/tapered-holes/">Why the cone is there</a></p>
     </div>
   </section>
@@ -55,7 +55,7 @@ const sizes = [
       <ol>
         <li>Put every connecting hole on the 8 mm grid.</li>
         <li>Make outside faces land on the grid, less the 0.2 mm edge.</li>
-        <li>Connect with standard parts anyone can buy: LEGO-compatible pins and axles, or M3 screws.</li>
+        <li>Connect with standard parts anyone can buy: friction pins, cross axles or M3 screws. The pins and axles are the LEGO Technic sizes.</li>
         <li>Say how to print it: which face goes down, and whether it needs supports.</li>
         <li>Publish what the part is for and how it was designed, along with the files.</li>
       </ol>

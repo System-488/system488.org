@@ -1,6 +1,6 @@
 ---
 title: HuskyLens tray
-summary: A LEGO tray for the DFRobot HuskyLens AI camera. The board drops in and two M3 screws hold it.
+summary: A tray for the DFRobot HuskyLens AI camera. The board drops in and two M3 screws hold it.
 group: cameras
 order: 30
 status: draft
@@ -10,10 +10,10 @@ facts:
 - label: Prints
   value: 1, back face down, no supports
 - label: Mounts with
-  value: LEGO Technic pins
+  value: Friction pins
 hardware:
 - 2 M3 × 8 screws, with M3 heat-set inserts or nuts
-- LEGO pins to attach it
+- Friction pins to attach it
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/huskylens_case.scad
 pieces:
 - id: tray
@@ -31,7 +31,7 @@ This is a first draft. The board sizes come from a model someone else drew of th
 
 The HuskyLens drops into the tray screen up, with the camera looking out through a notch in the back. It lies on two ledges and rests its bottom tab on a block, and two M3 screws go through the holes in the tab into that block. The USB and UART sockets, the function dial and the learn button stay free.
 
-A column of LEGO pin holes stands on each side of the board, five cells tall. The holes alternate: front to back in every other cell, and in from the side in the ones between. Under the tab, between the two cables, a 3 × 2 foot has six holes coming up from underneath, so you can stand the camera upright on a LEGO plate.
+A column of pin holes stands on each side of the board, five cells tall. The holes alternate: front to back in every other cell, and in from the side in the ones between. Under the tab, between the two cables, a 3 × 2 foot has six holes coming up from underneath, so you can stand the camera upright on a plate.
 
 One thing we know is wrong: the right-hand column covers the microSD slot.
 

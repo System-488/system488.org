@@ -1,6 +1,6 @@
 ---
 title: TT motor case
-summary: Cases that give a TT gearmotor with an encoder LEGO pin holes. Three or five units high.
+summary: Cases that put pin holes around a TT gearmotor with an encoder. Three or five units high.
 group: frames
 order: 60
 status: draft
@@ -8,11 +8,11 @@ facts:
 - label: Fits
   value: The red TT gearmotor with its encoder cover
 - label: Size
-  value: 11 LEGO units long, 3 or 5 high
+  value: 11 units long, 3 or 5 high
 - label: Prints
   value: '2: the case and its cap'
 - label: Mounts with
-  value: LEGO Technic pins
+  value: Friction pins
 hardware:
 - 'For the 3-unit case with screws: 4 M3 self-tapping screws'
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/tt_motor_case.scad
@@ -50,7 +50,7 @@ prints:
 
 ## How it works
 
-The case holds a red TT gearmotor, the kind with an encoder cover, and gives it LEGO pin holes. It is 11 units long. The motor lies along the robot's plate with its shaft pointing out of the side of the robot and its connector facing in. A row of pin holes one unit deep runs along the back and stands on the plate. The motor itself hangs past the plate's edge.
+The case holds a red TT gearmotor, the kind with an encoder cover, and gives it pin holes. It is 11 units long. The motor lies along the robot's plate with its shaft pointing out of the side of the robot and its connector facing in. A row of pin holes one unit deep runs along the back and stands on the plate. The motor itself hangs past the plate's edge.
 
 The motor drops into the case from the shaft side, and a flat cap closes it. The cap has holes for the shaft and for the small nubs on the motor. There is an opening at the motor end for the connector's plug.
 

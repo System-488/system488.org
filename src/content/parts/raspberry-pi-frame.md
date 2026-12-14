@@ -1,6 +1,6 @@
 ---
 title: Raspberry Pi frame
-summary: An open LEGO frame around a Raspberry Pi 4, with pin holes on every face and windows for the ports.
+summary: An open frame around a Raspberry Pi 4, with pin holes on every face and windows for the ports.
 group: frames
 order: 10
 status: draft
@@ -8,13 +8,13 @@ facts:
 - label: Fits
   value: Raspberry Pi 4
 - label: Size
-  value: 11 × 11 LEGO units, 5 high
+  value: 11 × 11 units, 5 high
 - label: Prints
   value: '5: a base, two side windows, two top bars'
 - label: Mounts with
-  value: LEGO Technic pins
+  value: Friction pins
 hardware:
-- 8 LEGO friction pins, 2 studs long
+- 8 friction pins, 2 units long
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/pi_frame.scad
 pieces:
 - id: base
@@ -30,8 +30,8 @@ pieces:
   label: Top bars
   note: Two of the same print
 - id: pins
-  label: LEGO pins
-  note: 8, 2 studs long
+  label: Friction pins
+  note: 8, 2 units long
   bought: true
 - id: pi
   label: Raspberry Pi 4
@@ -55,7 +55,7 @@ prints:
 
 ## How it works
 
-The frame is the edges of a box around the Pi, with LEGO pin holes on every face, so you can attach it to a robot from any side. It has the same 11 × 11 footprint as our [Nezha brick cage](/parts/nezha-brick-cage/).
+The frame is the edges of a box around the Pi, with pin holes on every face, so you can attach it to a robot from any side. It has the same 11 × 11 footprint as our [Nezha brick cage](/parts/nezha-brick-cage/).
 
 The Pi lies flat in the middle on four posts. Each post is a 6 mm support with a thin pin on top that goes through one of the Pi's mounting holes. You melt the top of the pin down over the board to hold it. We copied the posts from a Yahboom mount that fits a Pi.
 

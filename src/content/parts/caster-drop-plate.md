@@ -1,6 +1,6 @@
 ---
 title: Caster drop plate
-summary: A five-hole LEGO beam with its middle three holes 3.5 mm lower, to set a caster at the right height.
+summary: A five-hole beam with its middle three holes 3.5 mm lower, to set a caster at the right height.
 group: frames
 order: 50
 status: proven
@@ -10,9 +10,9 @@ facts:
 - label: Prints
   value: 1, flat on a hole face
 - label: Mounts with
-  value: LEGO Technic pins
+  value: Friction pins
 hardware:
-- LEGO pins to attach it
+- Friction pins to attach it
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/caster_drop_plate.scad
 pieces:
 - id: plate
@@ -30,7 +30,7 @@ prints:
 
 ## How it works
 
-It is a LEGO beam five holes long. The two end holes are where a normal beam's would be. The middle three sit 3.5 mm lower. Pin the ends to the robot and the caster to the middle holes, and the caster sits 3.5 mm lower than it would on a straight beam.
+It is a beam five holes long. The two end holes are where a normal beam's would be. The middle three sit 3.5 mm lower. Pin the ends to the robot and the caster to the middle holes, and the caster sits 3.5 mm lower than it would on a straight beam.
 
 We made it for the caster at the front of a robot on 86 mm wheels.
 

@@ -1,6 +1,6 @@
 ---
 title: 5 × 5 L bracket
-summary: Two 5 × 5 grids of LEGO pin holes at a right angle, with flat inside faces.
+summary: Two 5 × 5 grids of pin holes at a right angle, with flat inside faces.
 group: frames
 order: 40
 status: proven
@@ -10,17 +10,17 @@ facts:
 - label: Prints
   value: 1, on the outer face of one leg
 - label: Mounts with
-  value: LEGO Technic pins
+  value: Friction pins
 hardware:
-- LEGO friction pins, 2 studs long
+- Friction pins, 2 units long
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/l_bracket.scad
 pieces:
 - id: bracket
   label: L bracket
   note: From outside, each leg looks like a 5 × 5 plate of holes
 - id: pins
-  label: LEGO pins
-  note: A few 2-stud pins
+  label: Friction pins
+  note: A few 2-unit pins
   bought: true
 prints:
 - title: L bracket
@@ -34,9 +34,9 @@ prints:
 
 ## How it works
 
-Two legs meet at a right angle. Each leg is one LEGO unit thick and has a full 5 × 5 grid of pin holes, so from outside it looks like a 5 × 5 plate.
+Two legs meet at a right angle. Each leg is one unit thick and has a full 5 × 5 grid of pin holes, so from outside it looks like a 5 × 5 plate.
 
-The holes go in from the outside only. A 2-stud pin goes all the way in, and its other half stands out of the outer face for the next part. A 1 mm skin covers the holes on the inside, so the inside faces are flat.
+The holes go in from the outside only. A 2-unit pin goes all the way in, and its other half stands out of the outer face for the next part. A 1 mm skin covers the holes on the inside, so the inside faces are flat.
 
 The row of holes along the corner belongs to both legs. Those holes take turns: the first, middle and last go up through the bottom leg, and the other two go in through the upright leg.
 
@@ -46,4 +46,4 @@ Print it on the outer face of one leg, the way the file is turned. That leg's ho
 
 ## Putting it together
 
-Push 2-stud pins into the outer faces, then press the parts you want to join onto the pins that stand out.
+Push 2-unit pins into the outer faces, then press the parts you want to join onto the pins that stand out.

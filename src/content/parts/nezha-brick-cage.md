@@ -1,6 +1,6 @@
 ---
 title: Nezha brick cage
-summary: A cage around the Nezha breakout board, so it can be mounted any way up. Four flat prints and 11 LEGO pins.
+summary: A cage around the Nezha breakout board, so it can be mounted any way up. Four flat prints and 11 friction pins.
 group: robots
 order: 20
 status: draft
@@ -8,13 +8,13 @@ facts:
 - label: Fits
   value: ELECFREAKS Nezha Breakout Board V2, with its micro:bit
 - label: Size
-  value: 11 × 11 LEGO units, 6 high
+  value: 11 × 11 units, 6 high
 - label: Prints
   value: '4: two sides and two end bars'
 - label: Mounts with
-  value: LEGO Technic pins
+  value: Friction pins
 hardware:
-- 11 LEGO friction pins, 2 studs long
+- 11 friction pins, 2 units long
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/brick_frame.scad
 pieces:
 - id: side_j
@@ -30,8 +30,8 @@ pieces:
   label: Top end bar
   note: The same print as the bottom one
 - id: pins
-  label: LEGO pins
-  note: 11, 2 studs long
+  label: Friction pins
+  note: 11, 2 units long
   bought: true
 - id: brick
   label: Nezha breakout board
@@ -55,7 +55,7 @@ prints:
 
 ## How it works
 
-The cage is the edges of a box around the Nezha brick: a ring at the bottom, a ring at the top, and a post up each corner. Every edge is full of LEGO pin holes, so you can turn the brick any way up and attach it from any side. One idea is to stand it on its motor end at the front of a robot, with the display and switch facing forward.
+The cage is the edges of a box around the Nezha brick: a ring at the bottom, a ring at the top, and a post up each corner. Every edge is full of pin holes, so you can turn the brick any way up and attach it from any side. One idea is to stand it on its motor end at the front of a robot, with the display and switch facing forward.
 
 There is a 6.2 mm gap between the brick and the cage on every side for the cables. A pad crosses the gap at each of the brick's four side pin holes, and that is where the cage pins to the brick. The brick has an arch in front of each of those holes, and each pad has a matching rounded tab that fits into it.
 

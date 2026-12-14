@@ -1,6 +1,6 @@
 ---
 title: Cute Cage
-summary: A lighter LEGO cage for the ELECFREAKS Cutebot Pro. A frame at the front, flat pin-hole decks over the wheels, and the battery and micro:bit left open. 13 prints.
+summary: A lighter cage for the ELECFREAKS Cutebot Pro. A frame at the front, flat pin-hole decks over the wheels, and the battery and micro:bit left open. 13 prints.
 group: robots
 order: 15
 status: draft
@@ -12,12 +12,12 @@ facts:
 - label: Mounts with
   value: 8 M3 screws into the robot's own bosses and screw holes
 - label: Joins with
-  value: LEGO Technic pins on one 8 mm grid
+  value: Friction pins on one 8 mm grid
 hardware:
 - 4 M3 × 6 screws for the lower deck
 - 4 M3 screws for the upper deck, about 4 mm longer than the robot's own screws there
-- 32 LEGO friction pins, 2 studs long, and 2 more for the caster
-- A LEGO EV3 ball caster, in place of the robot's own casters
+- 32 friction pins, 2 units long, and 2 more for the caster
+- An EV3 ball caster, in place of the robot's own casters
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/cute_cage.scad
 pieces:
 - id: nose
@@ -54,8 +54,8 @@ pieces:
 - id: beam_r
   label: Beam, right
 - id: pins
-  label: LEGO pins
-  note: 32, 2 studs long
+  label: Friction pins
+  note: 32, 2 units long
   bought: true
 - id: screws
   label: M3 screws
@@ -93,7 +93,7 @@ prints:
 
 The Cute Cage is a lighter version of the [Cutebot Pro cage](/parts/cutebot-pro-cage/). It has a frame around the front of the robot and a flat deck of pin holes over each wheel. The battery and the micro:bit stay open, so you can change the battery and pull out the micro:bit without taking anything off.
 
-Like the bigger cage, it is built on the Cutebot Pro's own 8 mm grid. Every boss and hole on the robot lines up with LEGO pin holes, so every piece pins to its neighbours with ordinary 2-stud Technic pins.
+Like the bigger cage, it is built on the Cutebot Pro's own 8 mm grid. Every boss and hole on the robot lines up with the pin holes in the cage, so every piece pins to its neighbours with ordinary 2-unit friction pins.
 
 Four pieces screw to the robot:
 
@@ -102,7 +102,7 @@ Four pieces screw to the robot:
 
 The **side frames** stand on the ends of the cross bar, one ahead of each wheel. The **front bar** spans between them, in front of the micro:bit. On top, each side has a **side rail**, a **plate** and a **beam**, pinned side by side. The rail sits on the side frame and the beam sits on the riser's posts.
 
-Take the robot's own casters off. A LEGO EV3 ball caster pins onto the front of the nose.
+Take the robot's own casters off. An EV3 ball caster pins onto the front of the nose.
 
 The top layer clears the tyres by less than a millimetre. This model was made from photos of the first printed cage, so check the fit on your own robot before you print the whole set.
 

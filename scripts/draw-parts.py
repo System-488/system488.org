@@ -11,14 +11,15 @@ League-Robotics/cad-cam-models repo.
 
 Writes src/drawings/<name>.svg (and <name>-top, -front, -side for parts) and
 src/drawings/index.json, which holds each drawing's scale and the position of
-every piece, for dimensions and callouts. Needs OpenSCAD.
+every piece, for dimensions and callouts. For parts it also writes
+src/models/<name>.mesh, which the 3D view loads (see pack). Needs OpenSCAD.
 
 Edges are drawn where two faces meet at an angle or where the surface turns
 away, and only where a depth map says nothing is in front of them. Paths have
 three classes: `o` outline, `e` edge of a printed piece, `b` edge of a bought
 piece.
 """
-import hashlib, json, os, re, shutil, subprocess, sys
+import gzip, hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 import numpy as np
@@ -27,6 +28,7 @@ from numba import njit
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'src' / 'drawings'
+MODELS = ROOT / 'src' / 'models'
 CACHE = ROOT / 'node_modules' / '.cache' / 'drawings'
 OPENSCAD = os.environ.get('OPENSCAD') or shutil.which('openscad') or '/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD'
 
@@ -138,8 +140,13 @@ def label_spot(mine):
     return best
 
 
-def feature_edges(t, view):
-    """The sharp and turning edges of a mesh: (n, 2, 3), facing the viewer."""
+SHARP = np.cos(np.radians(24))
+
+
+def topology(t):
+    """Weld a mesh. Returns its vertices, faces and face normals, its edges as
+    vertex pairs with the two faces each one joins, and the edges that don't
+    join exactly two faces."""
     key = np.round(t.reshape(-1, 3) / 2e-3).astype(np.int64)
     uniq, inv = np.unique(key, axis=0, return_inverse=True)
     f = inv.reshape(-1, 3)
@@ -147,7 +154,6 @@ def feature_edges(t, view):
     ln = np.linalg.norm(n, axis=1)
     ok = (ln > 1e-9) & (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])
     f, n = f[ok], n[ok] / ln[ok, None]
-    facing = n @ view
     e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
     face = np.tile(np.arange(len(f)), 3)
     e = np.sort(e, axis=1)
@@ -155,15 +161,62 @@ def feature_edges(t, view):
     e, face = e[order], face[order]
     start = np.flatnonzero(np.r_[True, np.any(e[1:] != e[:-1], axis=1)])
     count = np.diff(np.r_[start, len(e)])
-    keep = []
     two = start[count == 2]
-    a, b = face[two], face[two + 1]
-    sharp = np.sum(n[a] * n[b], axis=1) < np.cos(np.radians(24))
+    return uniq * 2e-3, f, n, e[two], face[two], face[two + 1], e[start[count != 2]]
+
+
+def feature_edges(t, view):
+    """The sharp and turning edges of a mesh: (n, 2, 3), facing the viewer."""
+    v, f, n, e, a, b, odd = topology(t)
+    facing = n @ view
+    sharp = np.sum(n[a] * n[b], axis=1) < SHARP
     fa, fb = facing[a] > 1e-4, facing[b] > 1e-4
-    keep.append(two[(sharp & (fa | fb)) | (fa != fb)])
-    keep.append(start[(count != 2)])
-    v = uniq * 2e-3
-    return v[e[np.concatenate(keep)]]
+    return v[np.concatenate([e[(sharp & (fa | fb)) | (fa != fb)], odd])]
+
+
+def squash(table):
+    flat = table.T.reshape(-1).astype(np.int64)
+    d = np.diff(flat, prepend=0)
+    d = np.where(d < 0, -2 * d - 1, 2 * d).astype('<u4')      # small numbers, either sign
+    return d.view(np.uint8).reshape(-1, 4).T.tobytes()
+
+
+def pack(name, pieces, view):
+    """Write a model for the 3D view: gzip of a JSON header (length first, as a
+    uint32) and then, for each piece, its
+      vertices  3 columns, in steps of `q` mm from the centre of the model
+      faces     3 columns
+      sharp     2 columns, edges that are always drawn
+      soft      4 columns, edges of curved surfaces: the edge, and the far
+                corner of the face on each side. Drawn only when both corners
+                are on the same side of it on screen, where the surface turns away.
+    Each table is int32, stored to compress well: column by column, each number
+    as its difference from the one before, all the low bytes first.
+    """
+    allp = np.concatenate([t.reshape(-1, 3) for _, t, _ in pieces])
+    lo, hi = allp.min(0), allp.max(0)
+    centre = (lo + hi) / 2
+    q = float((hi - lo).max() / 2 / 32000)
+    head, body = [], b''
+    for pid, t, bought in pieces:
+        v, f, n, e, a, b, odd = topology(t)
+        dot = np.sum(n[a] * n[b], axis=1)
+        sharp = np.concatenate([e[dot < SHARP], odd])
+        s = (dot >= SHARP) & (dot < np.cos(np.radians(.5)))
+        far = [f[k[s]].sum(1) - e[s].sum(1) for k in (a, b)]
+        soft = np.column_stack([e[s], *far])
+        vq = np.round((v - centre) / q)
+        head.append(dict(id=pid, bought=bought, vertices=len(vq), faces=len(f), sharp=len(sharp), soft=len(soft)))
+        # the order of rows carries nothing, so sort them
+        body += b''.join(squash(x[np.lexsort(x.T[::-1])] if i else x) for i, x in enumerate((vq, f, sharp, soft)))
+    view = np.array(view, float)
+    h = json.dumps(dict(q=q, radius=round(float(np.linalg.norm(allp - centre, axis=1).max()), 2),
+                        view=(view / np.linalg.norm(view)).round(4).tolist(), pieces=head)).encode()
+    h += b' ' * (-len(h) % 4)
+    MODELS.mkdir(parents=True, exist_ok=True)
+    data = gzip.compress(len(h).to_bytes(4, 'little') + h + body, 9, mtime=0)
+    (MODELS / f'{name}.mesh').write_bytes(data)
+    print(f'{name}: {sum(p["faces"] for p in head)} faces, {len(data) // 1024} KB')
 
 
 def chain(segs):
@@ -303,7 +356,7 @@ def main():
         printed = [p for p in pieces if not p[2]]
         index[slug] = draw(slug, pieces, model.get('iso', [-1, -1.4, .95]))
         size = np.concatenate([t.reshape(-1, 3) for _, t, _ in printed])
-        print(slug)
+        pack(slug, pieces, model.get('iso', [-1, -1.4, .95]))
         index[slug]['size'] = [round(float(x), 1) for x in size.max(0) - size.min(0)]
         # Of each pair of opposite views, keep the one with more to see.
         for v, u, sides in (('top', (0, 1, 0), {'Top': (0, 0, 1), 'Underneath': (0, 0, -1)}),

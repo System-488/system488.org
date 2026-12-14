@@ -10,9 +10,9 @@ facts:
 - label: Prints
   value: 2 of the same plate
 - label: Mounts with
-  value: LEGO Technic pins
+  value: Friction pins
 hardware:
-- LEGO pins to attach it
+- Friction pins to attach it
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/tilt_table.scad
 pieces:
 - id: bottom
@@ -52,4 +52,4 @@ Print two plates, flat side down, the way the file is turned. Use the file with 
 2. Push them together until the buttons snap into the holes. You can see the buttons through the holes when they are in.
 3. Tilt it by hand.
 
-The outer faces are 5 × 5 grids of LEGO Technic pin holes. When the table is flat it is a block 5 units on every side, so it lines up with the LEGO parts around it. The middle three columns of holes go all the way through. The two outer columns are 8 mm deep, which is half of a 2-stud pin.
+The outer faces are 5 × 5 grids of pin holes. When the table is flat it is a block 5 units on every side, so it lines up with the parts around it. The middle three columns of holes go all the way through. The two outer columns are 8 mm deep, which is half of a 2-unit pin.

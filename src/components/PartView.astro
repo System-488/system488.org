@@ -1,0 +1,48 @@
+---
+// The main picture of a part: a drawing that becomes a 3D view once it loads.
+// Wraps the parts table too (the slot), so rows and pieces can highlight each other:
+// rows need data-piece and data-number.
+import Drawing from './Drawing.astro';
+
+interface Props {
+  name: string;
+  title: string;
+  callouts: string[];
+}
+const { name, title, callouts } = Astro.props;
+const files = import.meta.glob<string>('../models/*.mesh', { query: '?url', import: 'default', eager: true });
+const model = files[`../models/${name}.mesh`];
+if (!model) throw new Error(`No model called ${name}: run scripts/draw-parts.py`);
+---
+
+<part-view class="split wide-left" data-model={model} data-title={title}>
+  <div class="viewer">
+    <div class="stage">
+      <Drawing {name} eager {callouts} alt={`Line drawing of the ${title.toLowerCase()}`} />
+    </div>
+    <div class="viewer-tools">
+      <span>Drag to turn</span>
+      <button type="button" data-do="out" aria-label="Zoom out">−</button>
+      <button type="button" data-do="in" aria-label="Zoom in">+</button>
+      <button type="button" data-do="reset">Reset view</button>
+    </div>
+  </div>
+  <slot />
+</part-view>
+
+<script>
+  customElements.define(
+    'part-view',
+    class extends HTMLElement {
+      async connectedCallback() {
+        // If anything here fails, the drawing stays.
+        try {
+          const { start } = await import('../scripts/viewer');
+          await start(this);
+        } catch (e) {
+          console.warn('3D view not available:', e);
+        }
+      }
+    },
+  );
+</script>

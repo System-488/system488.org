@@ -1,6 +1,6 @@
 ---
 title: Line follower tray
-summary: A one-unit-high LEGO tray that the HiWonder 8-channel line follower snaps into.
+summary: A one-unit-high tray that the HiWonder 8-channel line follower snaps into.
 group: cameras
 order: 40
 status: draft
@@ -10,16 +10,16 @@ facts:
 - label: Prints
   value: 1, underside down, no supports
 - label: Height
-  value: One LEGO unit
+  value: One unit
 - label: Mounts with
-  value: 7 LEGO Technic pin holes
+  value: 7 pin holes
 hardware:
-- LEGO pins to attach it
+- Friction pins to attach it
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/hwline_case.scad
 pieces:
 - id: tray
   label: Tray
-  note: 7-hole LEGO bar, two fixed lips, two clips between the LEDs, a window for each sensor
+  note: 7-hole bar, two fixed lips, two clips between the LEDs, a window for each sensor
 - id: pcb
   label: Line follower board
   note: Our model of the board
@@ -56,7 +56,7 @@ The board drops in from above with its LEDs up, and its sensors look down throug
 
 The front wall is cut free of the floor on each side of a clip, so it can bend out as the board goes in and spring back over it.
 
-Behind the tab is a bar of seven LEGO pin holes. They alternate up-and-down and front-to-back, and the centre one is front-to-back. The tray is meant to go on the front of a robot.
+Behind the tab is a bar of seven pin holes. They alternate up-and-down and front-to-back, and the centre one is front-to-back. The tray is meant to go on the front of a robot.
 
 ## Printing
 

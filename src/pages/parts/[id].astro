@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import Drawing from '../../components/Drawing.astro';
+import PartView from '../../components/PartView.astro';
 import Views from '../../components/Views.astro';
 import Tbd from '../../components/Tbd.astro';
 import index from '../../drawings/index.json';
@@ -14,11 +14,8 @@ const { title, summary, status, facts, hardware, prints, pieces, source } = part
 const { Content } = await render(part);
 const notes = (await getCollection('notes')).filter((n) => n.data.parts.some((p) => p.id === part.id));
 
-// Number the pieces you can see in the drawing, unless there are too many to read.
-const d = (index as unknown as Record<string, { anchors: Record<string, unknown>; size: number[] }>)[part.id];
-const seen = pieces.filter((p) => d.anchors[p.id]);
-const numbered = seen.length > 1 && seen.length <= 12 ? seen : [];
-const size = d.size.join(' × ');
+const numbered = pieces.length > 1 ? pieces : [];
+const size = (index as unknown as Record<string, { size: number[] }>)[part.id].size.join(' × ');
 ---
 
 <Layout {title} description={summary}>
@@ -27,8 +24,8 @@ const size = d.size.join(' × ');
     <h1>{title}</h1>
     <p>{summary}</p>
   </div>
-  <section class="split wide-left">
-    <Drawing name={part.id} eager callouts={numbered.map((p) => p.id)} alt={`Line drawing of the ${title.toLowerCase()}`} />
+  <section>
+    <PartView name={part.id} {title} callouts={numbered.map((p) => p.id)}>
     <div class="flow">
       {
         numbered.length > 0 && (
@@ -36,7 +33,7 @@ const size = d.size.join(' × ');
             <thead><tr><th class="n">No.</th><th>Piece</th><th>Source</th></tr></thead>
             <tbody>
               {numbered.map((p, i) => (
-                <tr><td class="n">{i + 1}</td><td>{p.label}</td><td>{p.bought ? 'Buy' : 'Print'}</td></tr>
+                <tr data-piece={p.id} data-number={i + 1}><td class="n">{i + 1}</td><td>{p.label}</td><td>{p.bought ? 'Buy' : 'Print'}</td></tr>
               ))}
             </tbody>
           </table>
@@ -48,6 +45,7 @@ const size = d.size.join(' × ');
       </dl>
       <div class="actions"><a class="button main" href={source}>Get the files on GitHub</a></div>
     </div>
+    </PartView>
   </section>
   <section>
     <h2>Views</h2>
