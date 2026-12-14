@@ -5,6 +5,15 @@ stand alone, or the 85 mark when the name is already visible. Switch to
 **03 Solid** when the dimension lines become hard to read, such as in a tab icon
 or a compact header.
 
+## Primary downloads
+
+| 02 Blueprint | Transparent SVG | White-background PNG |
+| --- | --- | --- |
+| Full System85 wordmark | [system85.svg](system85.svg) | [system85.png](system85.png) · 2448 × 612 |
+| Standalone 85 logo | [logo.svg](logo.svg) | [logo.png](logo.png) · 988 × 888 |
+
+## Design comparison
+
 | Design | Mark | Wordmark |
 | --- | --- | --- |
 | 02 Blueprint · primary | [<img src="../../public/brand/system85-blueprint-mark.svg" width="120" alt="Blueprint 85 mark">](../../public/brand/system85-blueprint-mark.svg) | [<img src="../../public/brand/system85-blueprint-wordmark.svg" width="480" alt="Blueprint System85 wordmark">](../../public/brand/system85-blueprint-wordmark.svg) |
