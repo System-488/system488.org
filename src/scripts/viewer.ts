@@ -1,9 +1,10 @@
-// The 3D view of a part, drawn as a line drawing: white faces, ink edges with
-// hidden lines removed, and a heavier outline. Pointing at a piece highlights it
-// and its table row; clicking keeps it highlighted. Models come from scripts/draw-parts.py (see pack there).
+// The 3D view of a part or build, drawn like the pictures from scripts/draw-parts.py:
+// each piece in its colour, shaded by which way its faces turn, with darker edges and
+// an ink outline. Pointing at a piece highlights it and its table row; clicking keeps
+// it highlighted. Models come from scripts/draw-parts.py (see pack there).
 import {
-  BufferAttribute, BufferGeometry, Color, DoubleSide, InstancedBufferAttribute, InstancedBufferGeometry,
-  LinearFilter, Mesh, MeshBasicMaterial, NearestFilter, OrthographicCamera, PlaneGeometry, Scene,
+  BufferAttribute, BufferGeometry, DoubleSide, InstancedBufferAttribute, InstancedBufferGeometry,
+  LinearFilter, Mesh, NearestFilter, OrthographicCamera, PlaneGeometry, Scene,
   ShaderMaterial, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -12,19 +13,19 @@ interface Head {
   q: number;
   radius: number;
   view: [number, number, number];
-  pieces: { id: string; bought: boolean; vertices: number; faces: number; sharp: number; soft: number }[];
+  pieces: { id: string; bought: boolean; color: string; vertices: number; faces: number; sharp: number; soft: number }[];
 }
 
 interface Piece {
   id: string;
-  mesh: Mesh<BufferGeometry, MeshBasicMaterial>;
+  mesh: Mesh<BufferGeometry, ShaderMaterial>;
   idMaterial: ShaderMaterial;
   row: HTMLElement | null;
 }
 
-const PAPER = new Color(0xffffff);
-const TINT = new Color(0xd9d9d9);
-const INK = new Color(0x111111);
+// Colours go to the screen as they are (sRGB), the way the pictures are made.
+const rgb = (hex: string) => new Vector3(...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255));
+const OUTLINE = new Vector3(0.1, 0.1, 0.1);
 const ID_WIDTH = 280; // pixels across the small picture used to find visible pieces
 
 async function load(url: string) {
@@ -97,9 +98,9 @@ function edgeGeometry(position: Float32Array, sharp: Int32Array, soft: Int32Arra
   return g;
 }
 
-const edgeMaterial = (width: number, size: { value: Vector2 }, lift: { value: number }) =>
+const edgeMaterial = (width: number, ink: Vector3, size: { value: Vector2 }, lift: { value: number }) =>
   new ShaderMaterial({
-    uniforms: { size, lift, width: { value: width }, ink: { value: INK } },
+    uniforms: { size, lift, width: { value: width }, ink: { value: ink } },
     side: DoubleSide,
     vertexShader: /* glsl */ `
       attribute vec3 a, b, c, d;
@@ -127,7 +128,27 @@ const edgeMaterial = (width: number, size: { value: Vector2 }, lift: { value: nu
       uniform vec3 ink;
       void main() {
         gl_FragColor = vec4(ink, 1.0);
-        #include <colorspace_fragment>
+      }`,
+  });
+
+// The light is over the viewer's left shoulder, as in draw-parts.py (LIGHT, shade).
+const faceMaterial = (color: Vector3) =>
+  new ShaderMaterial({
+    uniforms: { color: { value: color }, glow: { value: 0 } },
+    side: DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+    vertexShader: 'varying vec3 at; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); at = p.xyz; gl_Position = projectionMatrix * p; }',
+    fragmentShader: /* glsl */ `
+      uniform vec3 color;
+      uniform float glow;
+      varying vec3 at;
+      void main() {
+        vec3 n = normalize(cross(dFdx(at), dFdy(at)));
+        if (n.z < 0.0) n = -n;
+        float lit = 0.6 + 0.4 * max(dot(n, normalize(vec3(-0.35, 0.9, 1.0))), 0.0);
+        gl_FragColor = vec4(mix(color * lit, vec3(1.0), glow), 1.0);
       }`,
   });
 
@@ -156,20 +177,16 @@ export async function start(root: HTMLElement) {
   camera.position.copy(home);
 
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  const printedEdges = edgeMaterial(1.05 * ratio, size, lift);
-  const boughtEdges = edgeMaterial(0.75 * ratio, size, lift);
   const edges: Mesh[] = [];
   const pieces: Piece[] = data.map((p, i) => {
     const g = new BufferGeometry();
     g.setAttribute('position', new BufferAttribute(p.position, 3));
     g.setIndex(new BufferAttribute(new Uint32Array(p.index.buffer), 1));
-    const mesh = new Mesh(
-      g,
-      new MeshBasicMaterial({
-        color: PAPER, side: DoubleSide, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
-      }),
-    );
-    const line = new Mesh(edgeGeometry(p.position, p.sharpEdges, p.softEdges), p.bought ? boughtEdges : printedEdges);
+    const color = rgb(p.color);
+    const mesh = new Mesh(g, faceMaterial(color));
+    // edges darken the piece's colour, as the pictures' edges do (black at 55%)
+    const ink = color.clone().multiplyScalar(0.45);
+    const line = new Mesh(edgeGeometry(p.position, p.sharpEdges, p.softEdges), edgeMaterial((p.bought ? 0.75 : 1.05) * ratio, ink, size, lift));
     line.frustumCulled = false;
     line.renderOrder = 1;
     edges.push(line);
@@ -183,7 +200,7 @@ export async function start(root: HTMLElement) {
   const outline = new Mesh(
     new PlaneGeometry(2, 2),
     new ShaderMaterial({
-      uniforms: { mask: { value: mask.texture }, size, ink: { value: INK }, reach: { value: 1.3 * ratio } },
+      uniforms: { mask: { value: mask.texture }, size, ink: { value: OUTLINE }, reach: { value: 1.3 * ratio } },
       transparent: true,
       depthTest: false,
       depthWrite: false,
@@ -202,7 +219,6 @@ export async function start(root: HTMLElement) {
             near = max(near, max(texture2D(mask, at + d * reach).g, texture2D(mask, at + d * reach * 0.5).g));
           }
           gl_FragColor = vec4(ink, near);
-          #include <colorspace_fragment>
         }`,
     }),
   );
@@ -229,7 +245,7 @@ export async function start(root: HTMLElement) {
     if (p === active) return;
     for (const [q, on] of [[active, false], [p, true]] as const) {
       q?.row?.classList.toggle('on', on);
-      q?.mesh.material.color.copy(on ? TINT : PAPER);
+      if (q) q.mesh.material.uniforms.glow.value = on ? 0.35 : 0;
     }
     active = p;
     draw();

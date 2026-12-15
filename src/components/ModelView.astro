@@ -1,21 +1,29 @@
 ---
-// The main picture of a part: a drawing that becomes a 3D view once it loads.
-// Wraps the parts table too (the slot), so rows and pieces can highlight each other:
-// rows need data-piece.
+// The main picture of a part or build: a drawing that becomes a 3D view once it
+// loads. Wraps the text beside it (the slot), so that rows of a parts table can
+// highlight their pieces: those rows need data-piece.
 import Drawing from './Drawing.astro';
 
 interface Props {
-  name: string;
+  name?: string; // none yet: the view says so
   title: string;
-  callouts: string[];
+  callouts?: string[];
+  caption?: string;
 }
-const { name, title, callouts } = Astro.props;
+const { name, title, callouts = [], caption } = Astro.props;
 const files = import.meta.glob<string>('../models/*.mesh', { query: '?url', import: 'default', eager: true });
-const model = files[`../models/${name}.mesh`];
-if (!model) throw new Error(`No model called ${name}: run scripts/draw-parts.py`);
+const model = name && files[`../models/${name}.mesh`];
+if (name && !model) throw new Error(`No model called ${name}: run scripts/draw-parts.py`);
 ---
 
-<part-view class="split wide-left" data-model={model} data-title={title}>
+{!name && (
+  <div class="split wide-left">
+    <div class="undrawn">Not designed yet</div>
+    <slot />
+  </div>
+)}
+{name && (
+<model-view class="split wide-left" data-model={model} data-title={title}>
   <div class="viewer">
     <div class="stage">
       <Drawing {name} eager {callouts} alt={`Line drawing of the ${title.toLowerCase()}`} />
@@ -26,13 +34,15 @@ if (!model) throw new Error(`No model called ${name}: run scripts/draw-parts.py`
       <button type="button" data-do="in" aria-label="Zoom in">+</button>
       <button type="button" data-do="reset">Reset view</button>
     </div>
+    {caption && <p class="caption">{caption}</p>}
   </div>
   <slot />
-</part-view>
+</model-view>
+)}
 
 <script>
   customElements.define(
-    'part-view',
+    'model-view',
     class extends HTMLElement {
       async connectedCallback() {
         // If anything here fails, the drawing stays, with its numbers.

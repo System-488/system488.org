@@ -80,6 +80,9 @@ section > h2 + p { margin-bottom: 1.6rem; }
 .balloon { fill: var(--paper); stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 svg text { fill: currentColor; font-family: 'Routed Gothic', sans-serif; }
 .drawing { position: relative; }
+/* the pieces in colour, their edges drawn over them */
+.drawing .pic { display: block; position: relative; }
+.drawing .pic img + img { position: absolute; inset: 0; }
 .drawing img { height: auto; width: 100%; }
 .drawing svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
@@ -93,6 +96,7 @@ svg text { fill: currentColor; font-family: 'Routed Gothic', sans-serif; }
 .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card { position: relative; border: var(--line); margin: -1px 0 0 -1px; padding: 1.4rem; text-decoration: none; display: flex; flex-direction: column; }
 .card .drawing { aspect-ratio: 4/3 !important; margin-bottom: 1.2rem; }
+.card .drawing .pic { position: absolute; inset: 0; }
 .card .drawing img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
 .card h3 { margin-bottom: .4rem; }
 .card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -120,9 +124,9 @@ pre { border: var(--line); padding: 1rem 1.2rem; overflow-x: auto; }
 .view { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
 .view .drawing { min-width: 0; }
 .measure { display: flex; align-items: center; gap: .4rem; font-size: 1.05rem; line-height: 1; }
-.measure::before, .measure::after { content: ''; flex: 1; height: 1px; background: var(--ink); }
-.measure { border-inline: 1px solid var(--ink); }
-.measure.up { writing-mode: vertical-rl; transform: rotate(180deg); border-inline: 1px solid var(--ink); }
+.measure::before, .measure::after { content: ''; flex: 1; height: 1px; background: currentColor; }
+.measure { border-inline: 1px solid; }
+.measure.up { writing-mode: vertical-rl; transform: rotate(180deg); }
 .measure.up::before, .measure.up::after { height: auto; width: 1px; }
 .views figcaption { margin-top: .5rem; color: var(--soft); }
 
@@ -192,4 +196,5 @@ figure figcaption { margin-top: .6rem; color: var(--soft); max-width: 50ch; }
 .live .n, .loading .n, .loading .drawing svg { display: none; }
 .live tr[data-piece] { cursor: pointer; }
 tr.on td { background: var(--ink); color: var(--paper); }
+.viewer .caption { margin-top: .6rem; color: var(--soft); }
 @media (max-width: 60rem) { .viewer { position: static; } }

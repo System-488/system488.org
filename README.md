@@ -17,11 +17,11 @@ Parts, builds and design notes are Markdown files in [src/content/](src/content/
 [src/content.config.ts](src/content.config.ts) lists their fields. Text in a dashed
 box (`<Tbd>`) is still to be written or decided.
 
-The line drawings are generated from the 3D models in
+The drawings (edges as SVG, the pieces in colour as WebP) are generated from the 3D models in
 [cad-cam-models](https://github.com/League-Robotics/cad-cam-models), and committed.
 The same script writes the models for the 3D view on each part page to
 [src/models/](src/models/). [src/scripts/viewer.ts](src/scripts/viewer.ts) draws them;
-the line drawing shows until the view loads, or if the browser can't run it.
+the drawing shows until the view loads, or if the browser can't run it.
 To redraw them (needs `uv` and OpenSCAD):
 
 ```bash

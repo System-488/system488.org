@@ -1,6 +1,6 @@
 ---
-// A generated line drawing (scripts/draw-parts.py), optionally with numbered
-// callouts pointing at its pieces.
+// A generated drawing (scripts/draw-parts.py): the pieces in colour with their
+// edges over them, optionally with numbered callouts pointing at the pieces.
 import index from '../drawings/index.json';
 
 interface Props {
@@ -14,8 +14,10 @@ const { name, alt, callouts = [], eager = false, class: cls } = Astro.props;
 
 const files = import.meta.glob<string>('../drawings/*.svg', { query: '?url', import: 'default', eager: true });
 const src = files[`../drawings/${name}.svg`];
+const pictures = import.meta.glob<string>('../drawings/*.webp', { query: '?url', import: 'default', eager: true });
+const fill = pictures[`../drawings/${name}.webp`];
 const d = (index as Record<string, { w: number; h: number; anchors: Record<string, number[] | null> }>)[name];
-if (!src || !d) throw new Error(`No drawing called ${name}: run scripts/draw-parts.py`);
+if (!src || !fill || !d) throw new Error(`No drawing called ${name}: run scripts/draw-parts.py`);
 
 // Balloons go down whichever side their piece is nearer, spaced so they
 // never overlap.
@@ -38,14 +40,10 @@ const balloons = [false, true].flatMap((onRight) => {
 ---
 
 <div class:list={['drawing', cls]} style={`aspect-ratio:${d.w + 2 * M}/${d.h}`}>
-  <img
-    {src}
-    {alt}
-    width={d.w}
-    height={d.h}
-    loading={eager ? 'eager' : 'lazy'}
-    style={M ? `margin-inline:${(100 * M) / (d.w + 2 * M)}%;width:${(100 * d.w) / (d.w + 2 * M)}%` : undefined}
-  />
+  <span class="pic" style={M ? `margin-inline:${(100 * M) / (d.w + 2 * M)}%;width:${(100 * d.w) / (d.w + 2 * M)}%` : undefined}>
+    <img src={fill} {alt} width={d.w} height={d.h} loading={eager ? 'eager' : 'lazy'} />
+    <img {src} alt="" width={d.w} height={d.h} loading={eager ? 'eager' : 'lazy'} />
+  </span>
   {
     balloons.length > 0 && (
       <svg viewBox={`${-M} 0 ${d.w + 2 * M} ${d.h}`} aria-hidden="true">

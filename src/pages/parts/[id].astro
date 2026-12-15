@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import PartView from '../../components/PartView.astro';
+import ModelView from '../../components/ModelView.astro';
 import Views from '../../components/Views.astro';
 import Tbd from '../../components/Tbd.astro';
 import index from '../../drawings/index.json';
@@ -25,7 +25,7 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
     <p>{summary}</p>
   </div>
   <section>
-    <PartView name={part.id} {title} callouts={numbered.map((p) => p.id)}>
+    <ModelView name={part.id} {title} callouts={numbered.map((p) => p.id)}>
     <div class="flow">
       {
         numbered.length > 0 && (
@@ -45,7 +45,7 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
       </dl>
       <div class="actions"><a class="button main" href={source}>Get the files on GitHub</a></div>
     </div>
-    </PartView>
+    </ModelView>
   </section>
   <section>
     <h2>Views</h2>

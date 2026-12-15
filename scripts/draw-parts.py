@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["numpy", "numba", "pyyaml"]
+# dependencies = ["numpy", "numba", "pyyaml", "pillow"]
 # ///
 """Draw parts and robots as SVG line drawings, from the models in the
 League-Robotics/cad-cam-models repo.
@@ -9,7 +9,8 @@ League-Robotics/cad-cam-models repo.
     scripts/draw-parts.py ~/src/cad-cam-models            # everything
     scripts/draw-parts.py ~/src/cad-cam-models tilt-table # one drawing
 
-Writes src/drawings/<name>.svg (and <name>-top, -front, -side for parts) and
+Writes src/drawings/<name>.svg, its edges, and <name>.webp, its faces in each
+piece's colour (and <name>-top, -front, -side for parts), and
 src/drawings/index.json, which holds each drawing's scale and the position of
 every piece, for dimensions and callouts. For parts it also writes
 src/models/<name>.mesh, which the 3D view loads (see pack). Needs OpenSCAD.
@@ -24,6 +25,7 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+from PIL import Image
 from numba import njit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,16 +40,17 @@ PARTS = ['gripper', 'cutebot-pro-cage', 'cute-cage', 'nezha-brick-cage', 'tilt-t
 # The EV3 caster is someone else's model (CC BY-SA), so it is left out.
 SKIP = {'caster'}
 
-STYLE = ('<style>path{fill:none;stroke:#111;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;'
-         'vector-effect:non-scaling-stroke}.o{stroke-width:1.7}.b{stroke-width:.55}</style>')
+# Edges darken the colour under them; the outline is ink.
+STYLE = ('<style>path{fill:none;stroke:#000;stroke-opacity:.55;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;'
+         'vector-effect:non-scaling-stroke}.o{stroke:#1a1a1a;stroke-opacity:1;stroke-width:1.7}.b{stroke-width:.55}</style>')
 
 CAGED = 'cutebots/stl/pro_cage'
 GRIP = 'robots/stl/gripper'
 # Whole robots: a folder of STL files, already in position.
 ROBOTS = {
-    'cutebot-pro-caged': dict(dir=CAGED, iso=[-1.0, 1.35, 0.8], printed=['cage'],
+    'cutebot-pro-caged': dict(dir=CAGED, colors='cutebots/view/pro_cage.html', iso=[-1.0, 1.35, 0.8], printed=['cage'],
                               skip=['scan', 'caster', 'caster_ball', 'caster_hardware', 'under_dark', 'plating']),
-    'nezha-gripper': dict(dir=GRIP, iso=[-1.0, -1.5, 0.85], skip=['caster', 'brick_socket_marks'],
+    'nezha-gripper': dict(dir=GRIP, colors='robots/view/gripper.html', iso=[-1.0, -1.5, 0.85], skip=['caster', 'brick_socket_marks'],
                           printed=['frame', 'block', 'post', 'idler_arm', 'spline_arm', 'left_ext', 'right_ext',
                                    'top_plate', 'bottom_plate']),
 }
@@ -96,6 +99,44 @@ def zbuffer(tri, W, H):
                     if q > z[y, x]:
                         z[y, x] = q
     return z
+
+
+@njit(cache=True)
+def facets(tri, W, H):
+    """Which triangle is in front at each pixel (-1 for none)."""
+    z = np.full((H, W), -1e18)
+    k = np.full((H, W), -1, np.int64)
+    for t in range(tri.shape[0]):
+        ax, ay, az = tri[t, 0]; bx, by, bz = tri[t, 1]; cx, cy, cz = tri[t, 2]
+        d = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+        if abs(d) < 1e-12:
+            continue
+        x0 = max(int(np.floor(min(ax, bx, cx))), 0); x1 = min(int(np.ceil(max(ax, bx, cx))), W - 1)
+        y0 = max(int(np.floor(min(ay, by, cy))), 0); y1 = min(int(np.ceil(max(ay, by, cy))), H - 1)
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                u = ((x + .5 - ax) * (cy - ay) - (cx - ax) * (y + .5 - ay)) / d
+                v = ((bx - ax) * (y + .5 - ay) - (x + .5 - ax) * (by - ay)) / d
+                if u >= -1e-9 and v >= -1e-9 and u + v <= 1 + 1e-9:
+                    q = az + u * (bz - az) + v * (cz - az)
+                    if q > z[y, x]:
+                        z[y, x] = q
+                        k[y, x] = t
+    return k
+
+
+# Light from over the viewer's left shoulder, in (right, up, towards the viewer);
+# src/scripts/viewer.ts shades the same way.
+LIGHT = np.array([-0.35, 0.9, 1.0]) / np.linalg.norm([-0.35, 0.9, 1.0])
+
+
+def shade(n):
+    """Brightness of faces with these normals (in light space, facing the viewer)."""
+    return 0.6 + 0.4 * np.clip(n @ LIGHT, 0, None)
+
+
+def colour(hex_):
+    return np.array([int(hex_[i:i + 2], 16) for i in (1, 3, 5)], float)
 
 
 @njit(cache=True)
@@ -181,7 +222,7 @@ def squash(table):
     return d.view(np.uint8).reshape(-1, 4).T.tobytes()
 
 
-def pack(name, pieces, view):
+def pack(name, pieces, view, colors):
     """Write a model for the 3D view: gzip of a JSON header (length first, as a
     uint32) and then, for each piece, its
       vertices  3 columns, in steps of `q` mm from the centre of the model
@@ -206,7 +247,7 @@ def pack(name, pieces, view):
         far = [f[k[s]].sum(1) - e[s].sum(1) for k in (a, b)]
         soft = np.column_stack([e[s], *far])
         vq = np.round((v - centre) / q)
-        head.append(dict(id=pid, bought=bought, vertices=len(vq), faces=len(f), sharp=len(sharp), soft=len(soft)))
+        head.append(dict(id=pid, bought=bought, color=colors.get(pid, '#c8c8c8'), vertices=len(vq), faces=len(f), sharp=len(sharp), soft=len(soft)))
         # the order of rows carries nothing, so sort them
         body += b''.join(squash(x[np.lexsort(x.T[::-1])] if i else x) for i, x in enumerate((vq, f, sharp, soft)))
     view = np.array(view, float)
@@ -268,8 +309,9 @@ def simplify(p, tol=0.6):
     return simplify(p[:i + 1], tol)[:-1] + simplify(p[i:], tol)
 
 
-def draw(name, pieces, view, up=(0, 0, 1), width=1000, title=''):
-    """pieces: [(id, triangles, bought)]. Writes the SVG, returns its index entry."""
+def draw(name, pieces, view, colors, up=(0, 0, 1), width=1000, title=''):
+    """pieces: [(id, triangles, bought)]; colors: id -> '#rrggbb'. Returns the
+    index entry, the SVG and the WebP of the faces."""
     view = np.array(view, float); view /= np.linalg.norm(view)
     right = np.cross(up, view); right /= np.linalg.norm(right)
     upv = np.cross(view, right)
@@ -287,6 +329,7 @@ def draw(name, pieces, view, up=(0, 0, 1), width=1000, title=''):
         return np.stack([((q[..., 0] - lo[0]) * s + pad) * up_px, ((q[..., 1] - lo[1]) * s + pad) * up_px, q[..., 2]], -1)
 
     z = zbuffer(np.concatenate([project(t) for _, t, _ in pieces]), W, H)
+    fill = faces(pieces, colors, project, M, W, H, up_px)
     eps = 2.2 / (s * up_px) + 0.02
     groups = {'o': [], 'e': [], 'b': []}
     anchors = {}
@@ -330,8 +373,35 @@ def draw(name, pieces, view, up=(0, 0, 1), width=1000, title=''):
             paths.append(f'<path class="{cls}" d="{d.replace(" -", "-")}"/>')
     w, h = W / up_px, H / up_px
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{h:g}" viewBox="0 0 {w:g} {h:g}">{STYLE}<g transform="scale(.2)">' + ''.join(paths) + '</g></svg>\n'
+    entry = {'w': w, 'h': h, 'pad': pad, 'scale': round(s, 4), 'mm': [round(float(x), 1) for x in size[:2]], 'anchors': anchors}
+    return entry, svg, fill
+
+
+def faces(pieces, colors, project, M, W, H, up_px):
+    """The faces, each piece in its colour and shaded by which way it faces, at
+    the drawing's size (the depth map is drawn larger, and scaled down)."""
+    tri = np.concatenate([t for _, t, _ in pieces])
+    rgb = np.concatenate([np.repeat(colour(colors.get(pid, '#c8c8c8'))[None], len(t), 0) for pid, t, _ in pieces])
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]) @ M
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    n[n[:, 2] < 0] *= -1
+    n[:, 1] *= -1                     # M's second axis points down the page
+    lit = np.clip(rgb * shade(n)[:, None], 0, 255)
+    k = facets(project(tri), W, H)
+    img = np.zeros((H, W, 4), np.uint8)
+    img[k >= 0, :3] = lit[k[k >= 0]].round()
+    img[k >= 0, 3] = 255
+    pic = Image.fromarray(img, 'RGBA').resize((round(W / up_px), round(H / up_px)), Image.LANCZOS)
+    buf = __import__('io').BytesIO()
+    pic.save(buf, 'WEBP', quality=88, method=6)
+    return buf.getvalue()
+
+
+def write(name, drawn):
+    entry, svg, fill = drawn
     (OUT / f'{name}.svg').write_text(svg)
-    return {'w': w, 'h': h, 'pad': pad, 'scale': round(s, 4), 'mm': [round(float(x), 1) for x in size[:2]], 'anchors': anchors}
+    (OUT / f'{name}.webp').write_bytes(fill)
+    return entry
 
 
 def main():
@@ -347,16 +417,17 @@ def main():
             continue
         text = (catalog / 'website/content/parts' / f'{slug}.md').read_text()
         model = yaml.safe_load(text.split('---')[1])['model']
-        pieces, printed = [], []
+        pieces, printed, colors = [], [], {}
         for p in model['pieces']:
             if p['id'] in SKIP or p.get('mode') in ('off', 'ghost'):
                 continue
             t = export(catalog, p['scad'], p.get('set', {})) if 'scad' in p else read_stl(catalog / p['stl'])
             pieces.append((p['id'], t, bool(p.get('bought'))))
+            colors[p['id']] = p.get('color', '#c8c8c8')
         printed = [p for p in pieces if not p[2]]
-        index[slug] = draw(slug, pieces, model.get('iso', [-1, -1.4, .95]))
+        index[slug] = write(slug, draw(slug, pieces, model.get('iso', [-1, -1.4, .95]), colors))
         size = np.concatenate([t.reshape(-1, 3) for _, t, _ in printed])
-        pack(slug, pieces, model.get('iso', [-1, -1.4, .95]))
+        pack(slug, pieces, model.get('iso', [-1, -1.4, .95]), colors)
         index[slug]['size'] = [round(float(x), 1) for x in size.max(0) - size.min(0)]
         # Of each pair of opposite views, keep the one with more to see.
         for v, u, sides in (('top', (0, 1, 0), {'Top': (0, 0, 1), 'Underneath': (0, 0, -1)}),
@@ -364,18 +435,19 @@ def main():
                             ('side', (0, 0, 1), {'Right side': (1, 0, 0), 'Left side': (-1, 0, 0)})):
             name, best = f'{slug}-{v}', None
             for label, d in sides.items():
-                entry = draw(name, printed, d, u, width=500)
-                svg = (OUT / f'{name}.svg').read_text()
+                entry, svg, fill = draw(name, printed, d, colors, u, width=500)
                 if best is None or len(svg) > 1.1 * len(best[1]):
-                    best = ({**entry, 'label': label}, svg)
-            index[name] = best[0]
-            (OUT / f'{name}.svg').write_text(best[1])
+                    best = ({**entry, 'label': label}, svg, fill)
+            index[name] = write(name, best)
     for slug, r in ROBOTS.items():
         if only and slug not in only:
             continue
         pieces = [(f.stem, read_stl(f), f.stem not in r['printed'])
                   for f in sorted((catalog / r['dir']).glob('*.stl')) if f.stem not in r['skip']]
-        index[slug] = draw(slug, pieces, r['iso'], width=1400)
+        # the colours the catalog's own viewer for this robot uses
+        colors = dict(re.findall(r'\["([a-z_]+)", ?"(#[0-9a-fA-F]{6})"\]', (catalog / r['colors']).read_text()))
+        index[slug] = write(slug, draw(slug, pieces, r['iso'], colors, width=1400))
+        pack(slug, pieces, r['iso'], colors)
     idx_file.write_text(json.dumps(index, indent=1, sort_keys=True) + '\n')
 
 

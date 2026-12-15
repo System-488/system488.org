@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntries, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import Drawing from '../../components/Drawing.astro';
+import ModelView from '../../components/ModelView.astro';
 import Tbd from '../../components/Tbd.astro';
 
 export async function getStaticPaths() {
@@ -19,25 +19,17 @@ const notes = await getEntries(build.data.notes);
     <h1>{title}</h1>
     <p>{summary}</p>
   </div>
-  <section class="split wide-left">
-    {
-      drawing ? (
-        <figure>
-          <Drawing name={drawing} eager alt={`Line drawing of the ${title}`} />
-          <figcaption>The front caster is left out of the drawing.</figcaption>
-        </figure>
-      ) : (
-        <div class="undrawn">Not designed yet</div>
-      )
-    }
-    <div class="flow">
-      <Content />
-      <dl class="spec">
-        <div><dt>Total cost</dt><dd><Tbd>to be totalled</Tbd></dd></div>
-        <div><dt>Print time</dt><dd><Tbd>to be measured</Tbd></dd></div>
-        <div><dt>Legal at</dt><dd><Tbd>to be checked</Tbd></dd></div>
-      </dl>
-    </div>
+  <section>
+    <ModelView name={drawing} {title} caption="The front caster is left out of the drawing.">
+      <div class="flow">
+        <Content />
+        <dl class="spec">
+          <div><dt>Total cost</dt><dd><Tbd>to be totalled</Tbd></dd></div>
+          <div><dt>Print time</dt><dd><Tbd>to be measured</Tbd></dd></div>
+          <div><dt>Legal at</dt><dd><Tbd>to be checked</Tbd></dd></div>
+        </dl>
+      </div>
+    </ModelView>
   </section>
   <section class="split">
     <div>
