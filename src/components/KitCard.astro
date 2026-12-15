@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Drawing from './Drawing.astro';
+const { kit } = Astro.props as { kit: CollectionEntry<'kits'> };
+const { title, summary, status, drawing } = kit.data;
+---
+
+<a class="card" href={`/kits/${kit.id}/`}>
+  {drawing ? <Drawing name={drawing} alt="" /> : <div class="undrawn">Nothing built for it yet</div>}
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  {status === 'planned' && <p class="stamp">Planned</p>}
+</a>

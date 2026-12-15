@@ -1,6 +1,7 @@
 ---
 title: Nezha brick cage
 summary: A cage around the Nezha breakout board, so it can be mounted any way up. Four flat prints and 11 friction pins.
+kits: [nezha]
 group: robots
 order: 20
 status: draft

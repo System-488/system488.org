@@ -198,3 +198,14 @@ figure figcaption { margin-top: .6rem; color: var(--soft); max-width: 50ch; }
 tr.on td { background: var(--ink); color: var(--paper); }
 .viewer .caption { margin-top: .6rem; color: var(--soft); }
 @media (max-width: 60rem) { .viewer { position: static; } }
+
+/* kits */
+.lead { max-width: 60ch; margin: -.4rem 0 1.4rem; }
+.cards.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 70rem) { .cards.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .cards.n4 { grid-template-columns: minmax(0, 1fr); } }
+.kit-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: 1.2rem; }
+.kit-filter span { color: var(--soft); margin-right: .4rem; }
+.kit-filter a { border: var(--line); padding: .15rem .7rem; text-decoration: none; }
+.kit-filter a[aria-current] { background: var(--ink); color: var(--paper); }
+.card[hidden], section[hidden] { display: none; }

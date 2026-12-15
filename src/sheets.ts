@@ -2,13 +2,14 @@
 // are in the title block at the foot of each page.
 export const sheets = [
   { href: '/', label: 'System 85' },
-  { href: '/why/', label: 'Why', main: true },
-  { href: '/standard/', label: 'Standard', main: true },
+  { href: '/kits/', label: 'Kits', main: true },
   { href: '/builds/', label: 'Builds', main: true },
   { href: '/parts/', label: 'Parts', main: true },
-  { href: '/make/', label: 'Make', main: true },
+  { href: '/techniques/', label: 'Techniques', main: true },
+  { href: '/standard/', label: 'Standard', main: true },
   { href: '/share/', label: 'Share', main: true },
-  { href: '/notes/', label: 'Design notes' },
+  { href: '/why/', label: 'Why' },
+  { href: '/make/', label: 'Make a part' },
   { href: '/competitions/', label: 'Competitions' },
   { href: '/teach/', label: 'Teach' },
   { href: '/agents/', label: 'For AI agents' },

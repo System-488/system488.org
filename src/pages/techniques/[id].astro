@@ -5,23 +5,33 @@ import Drawing from '../../components/Drawing.astro';
 import HoleSection from '../../components/HoleSection.astro';
 
 export async function getStaticPaths() {
-  return (await getCollection('notes')).map((note) => ({ params: { id: note.id }, props: { note } }));
+  return (await getCollection('techniques')).map((technique) => ({ params: { id: technique.id }, props: { technique } }));
 }
-const { note } = Astro.props;
-const { Content } = await render(note);
-const parts = await getEntries(note.data.parts);
+const { technique } = Astro.props;
+const { title, summary } = technique.data;
+const { Content } = await render(technique);
+const [parts, builds, kits] = await Promise.all([
+  getEntries(technique.data.parts),
+  getEntries(technique.data.builds),
+  getEntries(technique.data.kits),
+]);
+const used = [
+  ...kits.map((k) => ({ href: `/kits/${k.id}/`, title: k.data.title })),
+  ...builds.map((b) => ({ href: `/builds/${b.id}/`, title: b.data.title })),
+  ...parts.map((p) => ({ href: `/parts/${p.id}/`, title: p.data.title })),
+];
 ---
 
-<Layout title={note.data.title} description={note.data.problem}>
+<Layout {title} description={summary}>
   <div class="page-head">
-    <h1>{note.data.title}</h1>
-    <p>{note.data.problem}</p>
+    <h1>{title}</h1>
+    <p>{summary}</p>
   </div>
   <section class="split">
     <div class="flow">
       <Content />
-      <p>Used in: {parts.map((p, i) => <>{i > 0 && ', '}<a href={`/parts/${p.id}/`}>{p.data.title}</a></>)}</p>
+      {used.length > 0 && <p>Used in: {used.map((u, i) => <>{i > 0 && ', '}<a href={u.href}>{u.title}</a></>)}</p>}
     </div>
-    {note.id === 'tapered-holes' ? <HoleSection /> : <Drawing name={parts[0].id} alt={`Line drawing of the ${parts[0].data.title}`} />}
+    {technique.id === 'tapered-holes' ? <HoleSection /> : parts[0] && <Drawing name={parts[0].id} alt={`The ${parts[0].data.title.toLowerCase()}`} />}
   </section>
 </Layout>

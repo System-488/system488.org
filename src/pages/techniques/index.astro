@@ -2,20 +2,20 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Drawing from '../../components/Drawing.astro';
-const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+const techniques = (await getCollection('techniques')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Layout title="Design notes" description="Problems we ran into designing System 85 parts, and how we solved them.">
+<Layout title="Techniques" description="How and why System 85 parts are designed and made the way they are: printing, joining and designing for the grid.">
   <div class="page-head">
-    <h1>Design notes</h1>
-    <p>Problems that came up while designing parts, and what fixed them. Read these before you solve the same one again.</p>
+    <h1>Techniques</h1>
+    <p>How we design and make parts, and why. Read these before you solve the same problem again.</p>
   </div>
   <section>
     <div class="cards two">
-      {notes.map((n) => (
-        <a class="card note" href={`/notes/${n.id}/`}>
-          <Drawing name={n.data.parts[0].id} alt="" />
-          <div><h3>{n.data.title}</h3><p>{n.data.problem}</p></div>
+      {techniques.map((t) => (
+        <a class="card note" href={`/techniques/${t.id}/`}>
+          {t.data.parts[0] && <Drawing name={t.data.parts[0].id} alt="" />}
+          <div><h3>{t.data.title}</h3><p>{t.data.summary}</p></div>
         </a>
       ))}
     </div>

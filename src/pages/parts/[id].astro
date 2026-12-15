@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntries, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import ModelView from '../../components/ModelView.astro';
 import Views from '../../components/Views.astro';
@@ -12,7 +12,9 @@ export async function getStaticPaths() {
 const { part } = Astro.props;
 const { title, summary, status, facts, hardware, prints, pieces, source } = part.data;
 const { Content } = await render(part);
-const notes = (await getCollection('notes')).filter((n) => n.data.parts.some((p) => p.id === part.id));
+const techniques = (await getCollection('techniques')).filter((t) => t.data.parts.some((p) => p.id === part.id));
+const kits = await getEntries(part.data.kits);
+const assembly = part.data.kind === 'assembly';
 
 const numbered = pieces.length > 1 ? pieces : [];
 const size = (index as unknown as Record<string, { size: number[] }>)[part.id].size.join(' × ');
@@ -21,6 +23,7 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
 <Layout {title} description={summary}>
   <div class="page-head">
     {status === 'draft' && <p class="stamp">Draft</p>}
+    {assembly && <p class="stamp">Assembly</p>}
     <h1>{title}</h1>
     <p>{summary}</p>
   </div>
@@ -30,7 +33,7 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
       {
         numbered.length > 0 && (
           <table>
-            <thead><tr><th class="n">No.</th><th>Piece</th><th>Source</th></tr></thead>
+            <thead><tr><th class="n">No.</th><th>{assembly ? 'Component' : 'Piece'}</th><th>Source</th></tr></thead>
             <tbody>
               {numbered.map((p, i) => (
                 <tr data-piece={p.id}><td class="n">{i + 1}</td><td>{p.label}</td><td>{p.bought ? 'Buy' : 'Print'}</td></tr>
@@ -41,6 +44,7 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
       }
       <dl class="spec">
         <div><dt>Overall</dt><dd>{size} mm</dd></div>
+        <div><dt>Kits</dt><dd>{kits.length ? kits.map((k, i) => <>{i > 0 && ', '}<a href={`/kits/${k.id}/`}>{k.data.title}</a></>) : 'Any'}</dd></div>
         {facts.filter((f) => f.label !== 'Size').map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
       </dl>
       <div class="actions"><a class="button main" href={source}>Get the files on GitHub</a></div>
@@ -63,8 +67,8 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
       <ul>{hardware.map((h) => <li>{h}</li>)}</ul>
       <h2>Design description and prompts</h2>
       <p><Tbd>What the part must do, its constraints, and what we asked the AI</Tbd></p>
-      {notes.length > 0 && <h2>Design notes</h2>}
-      {notes.map((n) => <p><a href={`/notes/${n.id}/`}>{n.data.title}</a></p>)}
+      {techniques.length > 0 && <h2>Techniques</h2>}
+      {techniques.map((t) => <p><a href={`/techniques/${t.id}/`}>{t.data.title}</a></p>)}
     </div>
   </section>
 </Layout>

@@ -3,10 +3,12 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Drawing from '../components/Drawing.astro';
 import BuildCard from '../components/BuildCard.astro';
+import KitCard from '../components/KitCard.astro';
 import GridFigure from '../components/GridFigure.astro';
 import { donate } from '../sheets';
 
 const builds = (await getCollection('builds')).sort((a, b) => a.data.order - b.data.order);
+const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Layout description="System 85 is an open standard for printable competition robots. Build one from motors, a board and a spool of filament, for about $120.">
@@ -15,7 +17,7 @@ const builds = (await getCollection('builds')).sort((a, b) => a.data.order - b.d
       <h1>Build a competition robot from motors, a board and a spool of filament</h1>
       <p>Design the parts with AI. Print them at home or at school. The whole robot costs about $120, and every part fits everyone else’s.</p>
       <div class="actions">
-        <a class="button main" href="/builds/">Start a build</a>
+        <a class="button main" href="/kits/">Start with your kit</a>
         <a class="button" href="/agents/">Tell your AI about System 85</a>
       </div>
     </div>
@@ -23,6 +25,12 @@ const builds = (await getCollection('builds')).sort((a, b) => a.data.order - b.d
       <Drawing name="cutebot-pro-caged" eager alt="Line drawing of a small two-wheeled robot inside a printed cage covered in pin holes" />
       <figcaption>A Cutebot Pro, which you buy, inside a cage, which you print in one piece.</figcaption>
     </figure>
+  </section>
+
+  <section>
+    <h2>Start with what you have</h2>
+    <p class="lead">Pick the kit you already have. Its page shows the builds and parts made for it.</p>
+    <div class="cards n4">{kits.map((kit) => <KitCard {kit} />)}</div>
   </section>
 
   <section>

@@ -4,18 +4,24 @@ import Layout from '../../layouts/Layout.astro';
 import PartCard from '../../components/PartCard.astro';
 import { groups } from '../../sheets';
 const parts = (await getCollection('parts')).sort((a, b) => a.data.order - b.data.order);
+const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Layout title="Parts" description="Printable System 85 parts: robot bodies, grippers, camera mounts and frames.">
   <div class="page-head">
     <h1>Parts</h1>
-    <p>Printable pieces that fit the System 85 grid. Parts marked Draft have not been proven to fit yet.</p>
+    <p>Printable pieces that fit the System 85 grid. An assembly is several pieces you can also use on their own. Parts marked Draft have not been proven to fit yet.</p>
   </div>
+  <section class="kit-filter" aria-label="Show parts for a kit">
+    <span>Show parts for</span>
+    <a href="/parts/" aria-current="true">Every kit</a>
+    {kits.map((k) => <a href={`/parts/?kit=${k.id}`} data-kit={k.id}>{k.data.title}</a>)}
+  </section>
   {
     groups.map((g) => {
       const list = parts.filter((p) => p.data.group === g.id);
       return (
-        <section>
+        <section class="group">
           <h2>{g.label}</h2>
           <div class={`cards fit n${Math.min(list.length, 3)}`}>{list.map((part) => <PartCard {part} />)}</div>
         </section>
@@ -27,3 +33,30 @@ const parts = (await getCollection('parts')).sort((a, b) => a.data.order - b.dat
     <p>Projects tagged <code>system85</code> on GitHub will be listed here once someone has checked them. <a href="/share/">Share yours</a>.</p>
   </section>
 </Layout>
+
+<script>
+  // Without this the page lists every part, and the kit links just reload it.
+  // A part made for no kit in particular fits them all.
+  const show = (kit: string | null) => {
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.kit-filter a')) {
+      a.toggleAttribute('aria-current', (a.dataset.kit ?? null) === kit);
+    }
+    for (const group of document.querySelectorAll<HTMLElement>('section.group')) {
+      let shown = 0;
+      for (const card of group.querySelectorAll<HTMLElement>('.card')) {
+        const kits = card.dataset.kits!.split(' ');
+        card.hidden = Boolean(kit) && !kits.includes(kit!) && !kits.includes('any');
+        if (!card.hidden) shown++;
+      }
+      group.hidden = shown === 0;
+    }
+  };
+  show(new URLSearchParams(location.search).get('kit'));
+  document.querySelector('.kit-filter')!.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, '', a.href);
+    show(a.dataset.kit ?? null);
+  });
+</script>

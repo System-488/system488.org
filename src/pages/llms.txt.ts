@@ -3,10 +3,12 @@ import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = async ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
-  const line = (kind: string) => (e: { id: string; data: { title: string; summary: string; status: string } }) =>
-    `- [${e.data.title}](${url(`/${kind}/${e.id}/`)}) (${e.data.status}): ${e.data.summary}`;
+  const line = (kind: string) => (e: { id: string; data: { title: string; summary: string; status?: string; kind?: string } }) =>
+    `- [${e.data.title}](${url(`/${kind}/${e.id}/`)})${e.data.status ? ` (${[e.data.kind === 'assembly' && 'assembly', e.data.status].filter(Boolean).join(', ')})` : ''}: ${e.data.summary}`;
+  const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.order).map(line('kits'));
   const parts = (await getCollection('parts')).map(line('parts'));
   const builds = (await getCollection('builds')).map(line('builds'));
+  const techniques = (await getCollection('techniques')).map(line('techniques'));
   return new Response(`# System 85
 
 > An open standard for 3D-printed robot parts and competition robots. Parts have pin holes 4.95 mm across on an 8 mm grid and join with friction pins.
@@ -24,16 +26,32 @@ export const GET: APIRoute = async ({ site }) => {
 
 ## Index
 
-- [All parts and builds, as JSON](${url('/parts.json')})
+- [All kits, builds, parts and techniques, as JSON](${url('/parts.json')})
 - [The standard, with drawings](${url('/standard/')})
 - [How to make and package a part](${url('/make/')})
+
+## Words
+
+- Kit: the hardware a robot starts from (controller, motors, software).
+- Build: a whole robot.
+- Part: one thing you print, even if it prints in pieces that are glued or pinned together.
+- Assembly: pieces you could also use on their own, combined.
+- Technique: how and why something is designed or made a certain way.
+
+## Kits
+
+${kits.join('\n')}
 
 ## Builds
 
 ${builds.join('\n')}
 
-## Parts
+## Parts and assemblies
 
 ${parts.join('\n')}
+
+## Techniques
+
+${techniques.join('\n')}
 `, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

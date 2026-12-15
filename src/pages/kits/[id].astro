@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Drawing from '../../components/Drawing.astro';
+import BuildCard from '../../components/BuildCard.astro';
+import PartCard from '../../components/PartCard.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('kits')).map((kit) => ({ params: { id: kit.id }, props: { kit } }));
+}
+const { kit } = Astro.props;
+const { title, summary, status, drawing, facts } = kit.data;
+const { Content } = await render(kit);
+const start = kit.data.start && (await getEntry(kit.data.start));
+const order = <T extends { data: { order: number } }>(list: T[]) => list.sort((a, b) => a.data.order - b.data.order);
+const mine = (e: { data: { kits: { id: string }[] } }) => e.data.kits.some((k) => k.id === kit.id);
+const builds = order((await getCollection('builds')).filter((b) => mine(b) && b.id !== start?.id));
+const parts = order(await getCollection('parts'));
+const made = parts.filter(mine);
+const any = parts.filter((p) => p.data.kits.length === 0);
+const techniques = order((await getCollection('techniques')).filter(mine));
+---
+
+<Layout title={title} description={summary}>
+  <div class="page-head">
+    {status === 'planned' && <p class="stamp">Planned</p>}
+    <h1>{title}</h1>
+    <p>{summary}</p>
+  </div>
+  <section class="split wide-left">
+    {drawing ? <Drawing name={drawing} eager alt={`A robot built on ${title}`} /> : <div class="undrawn">Nothing built for it yet</div>}
+    <div class="flow">
+      <dl class="spec">{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+      <div class="prose flow"><Content /></div>
+    </div>
+  </section>
+  {
+    start && (
+      <section>
+        <h2>Start here</h2>
+        <div class="cards fit n1"><BuildCard build={start} /></div>
+      </section>
+    )
+  }
+  {
+    builds.length > 0 && (
+      <section>
+        <h2>More builds</h2>
+        <div class={`cards fit n${Math.min(builds.length, 3)}`}>{builds.map((build) => <BuildCard {build} />)}</div>
+      </section>
+    )
+  }
+  <section>
+    <h2>Parts and assemblies for {title}</h2>
+    {
+      made.length > 0 ? (
+        <div class={`cards fit n${Math.min(made.length, 3)}`}>{made.map((part) => <PartCard {part} />)}</div>
+      ) : (
+        <p>None yet. <a href="/make/">Make the first one</a>.</p>
+      )
+    }
+  </section>
+  <section class="split">
+    <div class="flow">
+      <h2>Parts that fit any kit</h2>
+      <p>These pin onto anything with System 85 holes.</p>
+      <ul>{any.map((p) => <li><a href={`/parts/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+    </div>
+    {
+      techniques.length > 0 && (
+        <div class="flow">
+          <h2>Techniques</h2>
+          {techniques.map((t) => <p><a href={`/techniques/${t.id}/`}>{t.data.title}</a><br />{t.data.summary}</p>)}
+        </div>
+      )
+    }
+  </section>
+</Layout>

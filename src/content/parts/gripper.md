@@ -1,6 +1,8 @@
 ---
 title: Geared gripper
 summary: A two-jaw gripper, made as parts that combine. A frame for the motor (9 g servo, Nezha motor or standard servo), a mount for the robot, a caster post for the height, and swappable jaws.
+kind: assembly
+kits: [nezha, cutebot-pro]
 group: grippers
 order: 10
 status: proven

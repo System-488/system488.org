@@ -2,6 +2,7 @@
 title: XRP in a printed body
 summary: The open SparkFun XRP controller in a body you print yourself. The most capable robot on this list, and the bridge to FTC and FRC.
 order: 3
+kits: [xrp]
 status: planned
 buy:
   - { item: "SparkFun XRP kit without the chassis: controller, 2 motors, servo, rangefinder, line sensor", price: "$94.95" }

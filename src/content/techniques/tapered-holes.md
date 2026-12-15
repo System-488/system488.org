@@ -1,6 +1,6 @@
 ---
 title: Pin holes that print without support
-problem: A pin hole has a step inside it. Printed flat on the bed, that step is a ledge over empty air, and it sags.
+summary: A pin hole has a step inside it. Printed flat on the bed, that step is a ledge over empty air, and it sags.
 order: 1
 parts: [l-bracket, cute-cage]
 ---

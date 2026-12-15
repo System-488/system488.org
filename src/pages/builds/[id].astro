@@ -10,7 +10,10 @@ export async function getStaticPaths() {
 const { build } = Astro.props;
 const { title, summary, status, drawing, buy, print } = build.data;
 const { Content } = await render(build);
-const notes = await getEntries(build.data.notes);
+const [techniques, kits] = await Promise.all([getEntries(build.data.techniques), getEntries(build.data.kits)]);
+// techniques can name a build too
+const linked = (await getCollection('techniques')).filter((t) => t.data.builds.some((b) => b.id === build.id));
+const how = [...techniques, ...linked.filter((t) => !techniques.some((u) => u.id === t.id))];
 ---
 
 <Layout {title} description={summary}>
@@ -24,6 +27,7 @@ const notes = await getEntries(build.data.notes);
       <div class="flow">
         <Content />
         <dl class="spec">
+          <div><dt>Kit</dt><dd>{kits.map((k, i) => <>{i > 0 && ', '}<a href={`/kits/${k.id}/`}>{k.data.title}</a></>)}</dd></div>
           <div><dt>Total cost</dt><dd><Tbd>to be totalled</Tbd></dd></div>
           <div><dt>Print time</dt><dd><Tbd>to be measured</Tbd></dd></div>
           <div><dt>Legal at</dt><dd><Tbd>to be checked</Tbd></dd></div>
@@ -59,10 +63,10 @@ const notes = await getEntries(build.data.notes);
       <p><Tbd>What we asked the AI for, and the constraints we gave it</Tbd></p>
     </div>
     {
-      notes.length > 0 && (
+      how.length > 0 && (
         <div class="flow">
           <h2>How we solved it</h2>
-          {notes.map((n) => <p><a href={`/notes/${n.id}/`}>{n.data.title}</a><br />{n.data.problem}</p>)}
+          {how.map((t) => <p><a href={`/techniques/${t.id}/`}>{t.data.title}</a><br />{t.data.summary}</p>)}
         </div>
       )
     }

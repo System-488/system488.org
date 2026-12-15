@@ -1,6 +1,7 @@
 ---
 title: Cutebot Pro cage
 summary: A cage around the ELECFREAKS Cutebot Pro. It gives the robot flat pin-hole surfaces on the top, the sides, the front and the back, and a front mount for a ball caster or a gripper.
+kits: [cutebot-pro]
 group: robots
 order: 10
 status: draft

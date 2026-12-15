@@ -2,11 +2,13 @@
 import type { CollectionEntry } from 'astro:content';
 import Drawing from './Drawing.astro';
 const { part } = Astro.props as { part: CollectionEntry<'parts'> };
+const { title, summary, status, kind, kits } = part.data;
+const stamps = [status === 'draft' && 'Draft', kind === 'assembly' && 'Assembly'].filter(Boolean);
 ---
 
-<a class="card" href={`/parts/${part.id}/`}>
+<a class="card" href={`/parts/${part.id}/`} data-kits={kits.map((k) => k.id).join(' ') || 'any'}>
   <Drawing name={part.id} alt="" />
-  <h3>{part.data.title}</h3>
-  <p>{part.data.summary}</p>
-  {part.data.status === 'draft' && <p class="stamp">Draft</p>}
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  {stamps.length > 0 && <p class="stamp">{stamps.join(' · ')}</p>}
 </a>

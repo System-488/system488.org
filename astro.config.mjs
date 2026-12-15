@@ -14,6 +14,11 @@ export default defineConfig({
   output: 'static',
   adapter: node({ mode: 'standalone' }),
   integrations: [sitemap()],
+  // Design notes became techniques.
+  redirects: {
+    '/notes': '/techniques',
+    '/notes/[id]': '/techniques/[id]',
+  },
   security: {
     // Hosts trusted from the proxy's forwarded headers, so Astro.url is right
     // in on-demand routes.

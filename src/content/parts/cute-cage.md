@@ -1,6 +1,7 @@
 ---
 title: Cute Cage
 summary: A lighter cage for the ELECFREAKS Cutebot Pro. A frame at the front, flat pin-hole decks over the wheels, and the battery and micro:bit left open. 13 prints.
+kits: [cutebot-pro]
 group: robots
 order: 15
 status: draft

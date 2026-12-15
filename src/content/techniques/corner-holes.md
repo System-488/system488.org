@@ -1,6 +1,6 @@
 ---
 title: Holes that share a corner
-problem: Two plates meet at a right angle. The row of holes along the corner belongs to both of them, and the holes would run into each other.
+summary: Two plates meet at a right angle. The row of holes along the corner belongs to both of them, and the holes would run into each other.
 order: 2
 parts: [l-bracket]
 ---

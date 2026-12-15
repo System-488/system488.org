@@ -1,6 +1,7 @@
 ---
 title: Servo tilt-pan head
 summary: A tilt table and a pan head for a small camera, each driven by a 9 g servo.
+kind: assembly
 group: cameras
 order: 20
 status: proven

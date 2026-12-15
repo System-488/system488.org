@@ -1,6 +1,6 @@
 ---
 title: When to go up a size
-problem: A battery frame 5 units wide would have been neater, but the walls beside the battery came out too thin for pin holes.
+summary: A battery frame 5 units wide would have been neater, but the walls beside the battery came out too thin for pin holes.
 order: 4
 parts: [usb-battery-frame]
 ---

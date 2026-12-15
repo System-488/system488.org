@@ -1,6 +1,6 @@
 ---
 title: Jaws that tighten as they grip
-problem: Gripper jaws are held on by friction pins. Squeeze something hard and the jaw works its way off.
+summary: Gripper jaws are held on by friction pins. Squeeze something hard and the jaw works its way off.
 order: 3
 parts: [gripper]
 ---

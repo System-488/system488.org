@@ -13,7 +13,7 @@ npm start         # run the built site
 
 ## Content
 
-Parts, builds and design notes are Markdown files in [src/content/](src/content/);
+Kits, builds, parts and techniques are Markdown files in [src/content/](src/content/);
 [src/content.config.ts](src/content.config.ts) lists their fields. Text in a dashed
 box (`<Tbd>`) is still to be written or decided.
 
