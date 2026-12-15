@@ -2,7 +2,7 @@
   <title>System85 — Original drawing, 8 pitch and Ø4.8 holes</title>
   
   <g fill="none" stroke="#878D93" stroke-width="0.108" ><path d="M-1 0H20M-1 16H20"/></g><g fill="none" stroke="#626970" stroke-width="0.121" stroke-dasharray="2.58 .4 .33 .4"><path d="M4 -1.65V17.7M14 6.5V17.7M-1 4H9M-1 12H20"/></g>
-  <g fill="none" stroke="#191D22" stroke-width="0.31" stroke-linejoin="round"><path d="M0 4a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0Z"/><circle cx="4" cy="4" r="2.4"/><circle cx="4" cy="12" r="2.4"/><path d="M17.62 0H10V9.6H14A2.4 2.4 0 1 1 11.7447 12.8208L10.2412 13.3681A4 4 0 1 0 14 8H11.6V1.6H17.62Z"/></g>
+  <g fill="none" stroke="#191D22" stroke-width="0.31" stroke-linejoin="round"><path d="M0 4a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0Z"/><circle cx="4" cy="4" r="2.4"/><circle cx="4" cy="12" r="2.4"/><path d="M17.62 0H10V9.6H14A2.4 2.4 0 1 1 11.7447 12.8208L10.2412 13.3681A4 4 0 0 0 18 12V10.4A4 4 0 0 0 14 6.4H11.6V1.6H17.62Z"/></g>
     <g fill="none" stroke="#191D22" stroke-width="0.116" ><path d="M-4.3 4H-.6M-4.3 12H-.6M-3.55 4.08V11.92M4.8285 1.7476L6.63 -3.15H8.65"/></g>
     <g fill="#191D22"><path d="M-3.55 4l-.345 1.14h.69ZM-3.55 12l-.345 -1.14h.69ZM4.8285 1.7476l.10 -1.32 .65 .24Z"/></g>
     <g fill="#191D22" fill-rule="evenodd"><g transform="translate(-5.5508 7.19) scale(0.0162)"><path d="M34 -1C53 -1 65 10 65 27Q65 40 53 47C63 52 69 60 69 72C69 90 55 102 34 102C13 102 0 90 0 72C0 60 5 52 15 47Q3 40 3 27C3 10 15 -1 34 -1ZM34 16a11.5 11.5 0 1 0 .01 0ZM34 56a13.5 13.5 0 1 0 .01 0Z"/></g><g transform="translate(9.1 -3.96) scale(0.0162)">
