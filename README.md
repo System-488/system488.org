@@ -1,8 +1,7 @@
 # system488.org
 
 The System 488 website, built with [Astro](https://astro.build). The project was called
-System 85 until December 2026. The site still runs at system85.org, and the server names
-below keep the old name, until the new domain is set up.
+System 85, at system85.org, until December 2026.
 
 ## Development
 
@@ -48,7 +47,7 @@ set `output: 'server'` in [astro.config.mjs](astro.config.mjs).
 
 ## Deployment
 
-Production is the `system85` stack on the League Docker Swarm, behind the Caddy
+Production is the `system488` stack on the League Docker Swarm, behind the Caddy
 docker proxy. Commit your changes, then:
 
 ```bash
@@ -60,11 +59,11 @@ This needs a Docker context named `swarm1`. Only committed files are built. Imag
 date and hash. To go back to the previous version:
 
 ```bash
-docker --context swarm1 service rollback system85_web
+docker --context swarm1 service rollback system488_web
 ```
 
-DNS for `system85.org` and `www.system85.org` points to 134.199.185.97. Caddy gets
-and renews the certificates, and redirects `http` and `www` to https://system85.org.
+DNS for `system488.org` and `www.system488.org` points to 134.199.185.97. Caddy gets
+and renews the certificates, and redirects `http` and `www` to https://system488.org.
 
 ## Configuration
 

@@ -2,7 +2,7 @@
 # builds the image and sets IMAGE_TAG.
 services:
   web:
-    image: "system85:${IMAGE_TAG:?run scripts/deploy.sh}"
+    image: "system488:${IMAGE_TAG:?run scripts/deploy.sh}"
     environment:
       TZ: America/Los_Angeles
     networks:
@@ -20,11 +20,11 @@ services:
           memory: 256M
       labels:
         # Caddy gets the certificates for both names, and redirects http to https.
-        caddy: system85.org
+        caddy: system488.org
         caddy.encode: zstd gzip
         caddy.reverse_proxy: "{{upstreams 4321}}"
-        caddy_1: www.system85.org
-        caddy_1.redir: "https://system85.org{uri} permanent"
+        caddy_1: www.system488.org
+        caddy_1.redir: "https://system488.org{uri} permanent"
 
 networks:
   caddy:

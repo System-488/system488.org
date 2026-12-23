@@ -5,6 +5,6 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    image: system85:local
+    image: system488:local
     ports:
       - "8085:4321"

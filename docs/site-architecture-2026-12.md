@@ -4,7 +4,7 @@ Discussion notes, 13–14 December 2026. Items marked **(decided)** are Eric's d
 
 ## Summary
 
-- The site is called System 488 **(decided 23 December 2026; it was System 85 before)**. It lives at system85.org until the new domain is set up. System 488 is the name of the standard, the tag people put on their work, and the term an AI agent searches for.
+- The site is called System 488 **(decided 23 December 2026; it was System 85 before)**. It lives at system488.org (system85.org before). System 488 is the name of the standard, the tag people put on their work, and the term an AI agent searches for.
 - The site does four jobs: promote the vision, define the standard, index parts and builds that follow it, and teach people (and their AI agents) how to make and share new ones.
 - The main unit of content is the **build**: a competition robot packaged with its code, parts, bill of materials and the prompts used to design it.
 - Design intent and prompts matter more than STL files, because AI can regenerate a part from a good description.
@@ -129,11 +129,11 @@ To become the System 488 site it needs **(proposed)**:
 ## 8. Visual design
 
 - The live jointheleague.org site is the League's design system **(decided)**. It was recorded on 13 December 2026 as the "League Web Design System" artifact in claude.ai.
-- Whether system85.org uses that look as is, or its own colours and type with the League credited as steward, is open. Eric had no preference when asked.
+- Whether system488.org uses that look as is, or its own colours and type with the League credited as steward, is open. Eric had no preference when asked.
 
 ## 9. Suggested build order (proposed)
 
-1. Move the catalog to system85.org with the new homepage.
+1. Move the catalog to system488.org with the new homepage.
 2. Publish the Standard page with the rules.
 3. Publish one complete build a stranger can reproduce. The Cutebot Pro with its cage and gripper is the closest to done.
 4. Add the package format and the skills.
@@ -142,7 +142,7 @@ To become the System 488 site it needs **(proposed)**:
 
 ## Open questions
 
-- Does system85.org use the League's look or its own?
+- Does system488.org use the League's look or its own?
 - What is the relationship between System 488 and "League of Robot Wranglers": is the second a League program, a rename of the Robotics track, or not used?
 - Manifest format and field names.
 - Which licence the standard itself is published under (the STL files are CC0).

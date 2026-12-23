@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://system85.org',
+  site: 'https://system488.org',
   // Every page is prerendered to static HTML unless it opts out with
   // `export const prerender = false`; those routes are rendered on request by
   // the Node server, which also serves the static files. To make on-demand
@@ -22,6 +22,6 @@ export default defineConfig({
   security: {
     // Hosts trusted from the proxy's forwarded headers, so Astro.url is right
     // in on-demand routes.
-    allowedDomains: [{ hostname: 'system85.org' }],
+    allowedDomains: [{ hostname: 'system488.org' }],
   },
 });

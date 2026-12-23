@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the committed site on the swarm manager and deploy it as the `system85`
+# Build the committed site on the swarm manager and deploy it as the `system488`
 # stack. Set DOCKER_CONTEXT to use a context other than swarm1.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,7 +14,7 @@ fi
 IMAGE_TAG="$(git show -s --format=%cd --date=format:%Y%m%d)-$(git rev-parse --short HEAD)"
 export IMAGE_TAG
 
-echo "Deploying system85:$IMAGE_TAG to $DOCKER_CONTEXT"
+echo "Deploying system488:$IMAGE_TAG to $DOCKER_CONTEXT"
 # From the commit, not the folder, so untracked files stay out of the image.
-git archive HEAD | docker build -f docker/Dockerfile -t "system85:$IMAGE_TAG" -
-docker stack deploy --detach=false --resolve-image never -c docker-stack.yml system85
+git archive HEAD | docker build -f docker/Dockerfile -t "system488:$IMAGE_TAG" -
+docker stack deploy --detach=false --resolve-image never -c docker-stack.yml system488
