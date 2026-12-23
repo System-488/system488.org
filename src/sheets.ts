@@ -1,7 +1,7 @@
 // Every top-level page, in order. `main` pages are in the header; all of them
 // are in the title block at the foot of each page.
 export const sheets = [
-  { href: '/', label: 'System 85' },
+  { href: '/', label: 'System 488' },
   { href: '/kits/', label: 'Kits', main: true },
   { href: '/builds/', label: 'Builds', main: true },
   { href: '/parts/', label: 'Parts', main: true },

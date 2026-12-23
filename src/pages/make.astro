@@ -2,24 +2,24 @@
 import Layout from '../layouts/Layout.astro';
 import Tbd from '../components/Tbd.astro';
 const tree = `my-robot/
-  system85.yaml    what this is, and what it needs
+  system488.yaml    what this is, and what it needs
   DESIGN.md        each part's job, and prompts
   code/            the robot's program
   parts/           3D files, or links to them
   bom.csv          what to buy and what to print`;
 ---
 
-<Layout title="Make" description="How to design System 85 parts with AI, and how to package a robot so others can build it.">
+<Layout title="Make" description="How to design System 488 parts with AI, and how to package a robot so others can build it.">
   <div class="page-head">
     <h1>Make something new</h1>
-    <p>Describe the part you need. An AI that has read the System 85 rules can draw it, and you can print it the same day.</p>
+    <p>Describe the part you need. An AI that has read the System 488 rules can draw it, and you can print it the same day.</p>
   </div>
   <section class="split">
     <div class="flow">
       <h2>Design a part with AI</h2>
       <ol>
         <li>Measure what the part has to hold. Use calipers. AI cannot guess this.</li>
-        <li>Tell your AI what the part is for, what it attaches to, and to follow the System 85 rules at system85.org.</li>
+        <li>Tell your AI what the part is for, what it attaches to, and to follow the System 488 rules at system85.org.</li>
         <li>Ask for a picture from several sides before you print.</li>
         <li>Print it, try it, and tell the AI exactly what did not fit.</li>
         <li>Save the description and the prompts with the part.</li>
@@ -27,7 +27,7 @@ const tree = `my-robot/
     </div>
     <div class="flow">
       <h2>A prompt to start with</h2>
-      <p class="ask">Read system85.org/llms.txt and follow its rules. Design a bracket that holds a 9 g servo and pins to a plate with System 85 holes. I measured the servo: [your sizes here]. Write it in OpenSCAD, show me four views, and tell me which face to print down.</p>
+      <p class="ask">Read system85.org/llms.txt and follow its rules. Design a bracket that holds a 9 g servo and pins to a plate with System 488 holes. I measured the servo: [your sizes here]. Write it in OpenSCAD, show me four views, and tell me which face to print down.</p>
     </div>
   </section>
   <section>

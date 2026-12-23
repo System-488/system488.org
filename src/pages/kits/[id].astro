@@ -63,7 +63,7 @@ const techniques = order((await getCollection('techniques')).filter(mine));
   <section class="split">
     <div class="flow">
       <h2>Parts that fit any kit</h2>
-      <p>These pin onto anything with System 85 holes.</p>
+      <p>These pin onto anything with System 488 holes.</p>
       <ul>{any.map((p) => <li><a href={`/parts/${p.id}/`}>{p.data.title}</a></li>)}</ul>
     </div>
     {

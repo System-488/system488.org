@@ -1,4 +1,4 @@
-# Hardware options for System 85 builds
+# Hardware options for System 488 builds
 
 Discussion notes, 13–14 December 2026. Prices and availability are as found on 13 December 2026 and will drift. Items marked **(unverified)** came from memory or were not confirmed against a primary source; the list in [Open questions](#open-questions-and-things-to-verify) collects them.
 
@@ -7,7 +7,7 @@ Discussion notes, 13–14 December 2026. Prices and availability are as found on
 - Both big K-8 competition partnerships broke up in 2026 (FIRST and LEGO; VEX and RECF). Hardware lock-in is loosening across the field, which makes a vendor-neutral, printable standard more viable than it was a year ago.
 - VEX's top and bottom tiers have easy substitutes. The VEX IQ tier (large snap-together plastic, smart motors) is the hard one to replace.
 - Serial bus servos are a workable stand-in for VEX IQ smart motors. Feetech STS3215 in a fast gear ratio is the pick for drive wheels; Hiwonder is fine for arms but not for wheels.
-- The SparkFun XRP controller is effectively the top-tier System 85 electronics stack already built: microcontroller, motor drivers, IMU, Qwiic and radio on one open board, with Blockly, MicroPython and WPILib support. Print a System 85 body for it and ignore the stock chassis.
+- The SparkFun XRP controller is effectively the top-tier System 488 electronics stack already built: microcontroller, motor drivers, IMU, Qwiic and radio on one open board, with Blockly, MicroPython and WPILib support. Print a System 488 body for it and ignore the stock chassis.
 - Proposed ladder: Edison, then Cutebot Pro, then Nezha, then an XRP-based build, then FTC/FRC.
 
 ## 1. Why now: the competition landscape
@@ -42,7 +42,7 @@ VEX's ladder is GO (plastic, grades 3–5), IQ (larger snap-together plastic, gr
 | VEX tier | VEX price | Nearest off-the-shelf | Assembled from open parts |
 |---|---|---|---|
 | GO | Education kit from $224.49 | ELECFREAKS Nezha Inventor's Kit V2, from $149 (400+ blocks, 4 TT motors, 4 servos, 7 sensors) | Edison, micro:bit, Cutebot, joystick:bit |
-| IQ | $479.99 education kit (4 motors); $699.99 competition kit (6 motors) | Nezha Pro kits, $219–229 and up; used SPIKE Prime | Nezha Pro board or XRP controller, System 85 beams, printed parts, bus servos |
+| IQ | $479.99 education kit (4 motors); $699.99 competition kit (6 motors) | Nezha Pro kits, $219–229 and up; used SPIKE Prime | Nezha Pro board or XRP controller, System 488 beams, printed parts, bus servos |
 | EXP / V5 | Not listed without a quote | REV DUO, goBILDA, AndyMark Robits, TETRIX MAX | Any of those structures driven by REV Expansion Hubs plus a Raspberry Pi |
 
 ### GO tier
@@ -160,7 +160,7 @@ Firmware and mechanical notes for wheel use:
 
 - In speed mode the Feetech position reading wraps every revolution (0–4095). Odometry means counting wraps; poll often enough never to miss more than half a turn (well under 280 ms at 106 RPM).
 - The wheel's side load lands on the servo's output bearing. These servos have a rear idler shaft, so print a bracket that supports the wheel from both sides.
-- All of these have splined servo horns, not a shaft socket. Print horn adapters to Technic axles or to System 85 parts.
+- All of these have splined servo horns, not a shaft socket. Print horn adapters to Technic axles or to System 488 parts.
 - The Hiwonder and Feetech protocols differ. Mixing brands means two drivers; standardizing on Feetech avoids that.
 
 ### Suggested evaluation order
@@ -171,7 +171,7 @@ Firmware and mechanical notes for wheel use:
 
 ## 4. Cutebot Pro-class robots
 
-Criteria: LEGO-hole compatible (System 85), easy to program, accurate (wheel encoders plus a gyro), inexpensive. The Cutebot Pro is the baseline: $49.90 direct from ELECFREAKS on sale, around $72 from resellers, micro:bit not included.
+Criteria: LEGO-hole compatible (System 488), easy to program, accurate (wheel encoders plus a gyro), inexpensive. The Cutebot Pro is the baseline: $49.90 direct from ELECFREAKS on sale, around $72 from resellers, micro:bit not included.
 
 Nothing found matches it on all four counts at its price. Every alternative either costs about double or needs a printed adapter to reach LEGO pitch.
 
@@ -209,7 +209,7 @@ The **OTOS** (Optical Tracking Odometry Sensor) is not part of the XRP. It is a 
 - One board replaces a microcontroller, a motor driver board and a gyro breakout, with no wiring between modules. For a kid's robot that removes most failure points.
 - The software stack and curriculum come with it. That is the expensive part to reproduce; the hardware is commodity.
 
-A System 85 body for it needs a mount for the controller, clips for TT motors and a battery holder.
+A System 488 body for it needs a mount for the controller, clips for TT motors and a battery holder.
 
 ### Against the Nezha
 
@@ -229,7 +229,7 @@ A System 85 body for it needs a mount for the controller, clips for TT motors an
 1. Edison
 2. Cutebot Pro (micro:bit)
 3. Nezha (micro:bit or the ESP32 brick)
-4. XRP controller in a printed System 85 body, with bus servos for mechanisms
+4. XRP controller in a printed System 488 body, with bus servos for mechanisms
 5. FTC / FRC
 
 ## Open questions and things to verify

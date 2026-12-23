@@ -9,9 +9,9 @@ export const GET: APIRoute = async ({ site }) => {
   const parts = (await getCollection('parts')).map(line('parts'));
   const builds = (await getCollection('builds')).map(line('builds'));
   const techniques = (await getCollection('techniques')).map(line('techniques'));
-  return new Response(`# System 85
+  return new Response(`# System 488
 
-> An open standard for 3D-printed robot parts and competition robots. Parts have pin holes 4.95 mm across on an 8 mm grid and join with friction pins.
+> An open standard for 3D-printed robot parts and competition robots. Parts have pin holes 4.8 mm across (drawn at 4.95 mm for 3D printing) on an 8 mm grid and join with friction pins.
 
 ## Rules (draft)
 

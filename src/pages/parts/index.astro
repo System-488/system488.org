@@ -7,10 +7,10 @@ const parts = (await getCollection('parts')).sort((a, b) => a.data.order - b.dat
 const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Layout title="Parts" description="Printable System 85 parts: robot bodies, grippers, camera mounts and frames.">
+<Layout title="Parts" description="Printable System 488 parts: robot bodies, grippers, camera mounts and frames.">
   <div class="page-head">
     <h1>Parts</h1>
-    <p>Printable pieces that fit the System 85 grid. An assembly is several pieces you can also use on their own. Parts marked Draft have not been proven to fit yet.</p>
+    <p>Printable pieces that fit the System 488 grid. An assembly is several pieces you can also use on their own. Parts marked Draft have not been proven to fit yet.</p>
   </div>
   <section class="kit-filter" aria-label="Show parts for a kit">
     <span>Show parts for</span>
@@ -30,7 +30,7 @@ const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.
   }
   <section class="flow">
     <h2>Parts from other people</h2>
-    <p>Projects tagged <code>system85</code> on GitHub will be listed here once someone has checked them. <a href="/share/">Share yours</a>.</p>
+    <p>Projects tagged <code>system488</code> on GitHub will be listed here once someone has checked them. <a href="/share/">Share yours</a>.</p>
   </section>
 </Layout>
 

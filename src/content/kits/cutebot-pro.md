@@ -1,6 +1,6 @@
 ---
 title: Cutebot Pro
-summary: ELECFREAKS Cutebot Pro, a ready-made micro:bit robot with encoder motors. A printed cage gives it pin holes, so System 85 parts attach to it.
+summary: ELECFREAKS Cutebot Pro, a ready-made micro:bit robot with encoder motors. A printed cage gives it pin holes, so System 488 parts attach to it.
 order: 2
 status: started
 drawing: cutebot-pro-caged

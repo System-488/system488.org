@@ -1,14 +1,14 @@
-# System 85 site: architecture and structure
+# System 488 site: architecture and structure
 
 Discussion notes, 13–14 December 2026. Items marked **(decided)** are Eric's decisions. Items marked **(proposed)** came out of the discussion and have not been accepted. Competition and hardware background is in [hardware-options-2026-12.md](hardware-options-2026-12.md) and is not repeated here.
 
 ## Summary
 
-- The site is called System 85 and lives at system85.org **(decided)**. System 85 is the name of the standard, the tag people put on their work, and the term an AI agent searches for.
+- The site is called System 488 **(decided 23 December 2026; it was System 85 before)**. It lives at system85.org until the new domain is set up. System 488 is the name of the standard, the tag people put on their work, and the term an AI agent searches for.
 - The site does four jobs: promote the vision, define the standard, index parts and builds that follow it, and teach people (and their AI agents) how to make and share new ones.
 - The main unit of content is the **build**: a competition robot packaged with its code, parts, bill of materials and the prompts used to design it.
 - Design intent and prompts matter more than STL files, because AI can regenerate a part from a good description.
-- Agents are a first-class audience. A user says "build me a System 85 robot", the agent finds the site by web search, and the site hands it the rules, skills and existing builds.
+- Agents are a first-class audience. A user says "build me a System 488 robot", the agent finds the site by web search, and the site hands it the rules, skills and existing builds.
 - The starting point is the existing parts catalog at 3d.busboom.org, moved to the new domain and extended.
 
 ## 1. Purpose and message
@@ -17,7 +17,7 @@ Discussion notes, 13–14 December 2026. Items marked **(decided)** are Eric's d
 
 **The AI message (decided):** AI is a superpower. A student can start from motors, transistors and a spool of filament and build more than a kit allows. The site encourages people to design parts with AI, manage builds with AI, and publish the prompts.
 
-**What "System 85" means (decided):** you followed a set of guidelines, so your part connects to everyone else's. The name refers to the LEGO-compatible grid: 8 mm spacing, about 5 mm holes.
+**What "System 488" means (decided):** you followed a set of guidelines, so your part connects to everyone else's. The name refers to the LEGO-compatible grid: 4.8 mm holes, 8 mm spacing.
 
 ## 2. Audiences
 
@@ -36,11 +36,11 @@ Homepage message **(proposed)**: "Build a competition robot from motors, a board
 
 Homepage sections, in order **(proposed)**:
 
-1. Hero: a student-built robot, the message, and two actions: start a build, and tell your AI about System 85.
+1. Hero: a student-built robot, the message, and two actions: start a build, and tell your AI about System 488.
 2. Three builds, each with photo, cost and the competitions it is legal for.
-3. What System 85 is: one picture of the grid and one sentence.
+3. What System 488 is: one picture of the grid and one sentence.
 4. How it works with AI: the request, the part that came back, the print.
-5. Join: tag your repository `system85` and it appears here.
+5. Join: tag your repository `system488` and it appears here.
 6. Who is behind it: the League, a nonprofit, with a donate link.
 
 Subpages:
@@ -48,14 +48,14 @@ Subpages:
 | Page | Contents | Status |
 |---|---|---|
 | Why | The vision and the community being organized | decided as a component |
-| Standard | What System 85 means, the rules, how to participate | decided as a component |
-| Parts | Index of all known System 85 parts, ours and other people's | decided as a component |
+| Standard | What System 488 means, the rules, how to participate | decided as a component |
+| Parts | Index of all known System 488 parts, ours and other people's | decided as a component |
 | Builds | Complete competition robots | decided as the main unit |
 | Design notes | What parts are worth building and how problems were solved, linked from builds | decided as a component |
 | Make | How to build new things with AI; the published skills; the package format | decided as a component |
 | Share | The tag, the manifest, how listing works | decided as a component |
 | Competitions | Which events allow what, and which builds are legal where | proposed |
-| Teach | Running a class on System 85 | proposed |
+| Teach | Running a class on System 488 | proposed |
 | For agents | Machine-readable entry point (section 6) | proposed |
 
 ## 4. Content model
@@ -73,7 +73,7 @@ An agent pointed at a build directory should be able to regenerate any missing 3
 
 **Design note (decided).** A problem and how someone solved it. Builds are the main place these are discussed.
 
-**Skill (decided).** Published instructions an AI agent follows to design a System 85 part or manage a build. Part of each skill is that the package states its design constraints.
+**Skill (decided).** Published instructions an AI agent follows to design a System 488 part or manage a build. Part of each skill is that the package states its design constraints.
 
 **Package files (proposed).** Two files per repository so the indexer has something to read:
 
@@ -89,14 +89,14 @@ An agent pointed at a build directory should be able to regenerate any missing 3
 
 ## 5. Discovery and indexing
 
-- **The tag (decided).** A GitHub project declares itself System 85. The site scrapes for the tag and links to the project.
+- **The tag (decided).** A GitHub project declares itself System 488. The site scrapes for the tag and links to the project.
 - **Link, don't copy (proposed).** The index points at tagged repositories and does not host their files.
 - **Review before listing (proposed).** The audience includes children, so a person approves each scraped entry.
 - **Other hosts (proposed).** Publish League parts on Printables and MakerWorld as well, with the site as the index.
 
 ## 6. Agent-facing layer
 
-**Discovery path (decided).** The agent learns about System 85 from web search, not from training. It lands on the site, reads the linked AI instructions and design guidelines, and uses existing builds and parts that relate to the user's idea.
+**Discovery path (decided).** The agent learns about System 488 from web search, not from training. It lands on the site, reads the linked AI instructions and design guidelines, and uses existing builds and parts that relate to the user's idea.
 
 **What that requires (proposed):**
 
@@ -106,7 +106,7 @@ An agent pointed at a build directory should be able to regenerate any missing 3
 - skills as downloadable files;
 - rules and dimensions in page text, not only inside the JavaScript 3D viewer;
 - `robots.txt` and any CDN settings that allow AI fetchers;
-- the page that ranks for "System 85" states what it is in its first lines.
+- the page that ranks for "System 488" states what it is in its first lines.
 
 ## 7. Starting point: 3d.busboom.org
 
@@ -118,7 +118,7 @@ The existing catalog is live and already close to the Parts section.
 - "Draft design" labels mark parts that are not proven.
 - STL files are released under CC0. The footer carries the LEGO trademark notice.
 
-To become the System 85 site it needs **(proposed)**:
+To become the System 488 site it needs **(proposed)**:
 
 - the new domain and a homepage about the vision in place of the current personal-garage framing;
 - front-matter fields for interfaces, design description and prompts, and proven status;
@@ -143,7 +143,7 @@ To become the System 85 site it needs **(proposed)**:
 ## Open questions
 
 - Does system85.org use the League's look or its own?
-- What is the relationship between System 85 and "League of Robot Wranglers": is the second a League program, a rename of the Robotics track, or not used?
+- What is the relationship between System 488 and "League of Robot Wranglers": is the second a League program, a rename of the Robotics track, or not used?
 - Manifest format and field names.
 - Which licence the standard itself is published under (the STL files are CC0).
 - Who reviews scraped entries, and how often.

@@ -1,6 +1,8 @@
-# system85.org
+# system488.org
 
-The System 85 website, built with [Astro](https://astro.build).
+The System 488 website, built with [Astro](https://astro.build). The project was called
+System 85 until December 2026. The site still runs at system85.org, and the server names
+below keep the old name, until the new domain is set up.
 
 ## Development
 

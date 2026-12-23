@@ -10,6 +10,6 @@ facts:
   - { label: Connects with, value: To be designed }
 ---
 
-Nobody has designed a System 85 body for the XRP yet. It needs a body with pin holes, mounts for its motors, and a holder for its batteries.
+Nobody has designed a System 488 body for the XRP yet. It needs a body with pin holes, mounts for its motors, and a holder for its batteries.
 
 If you want a first project that other people will use, this is it.

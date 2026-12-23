@@ -22,13 +22,13 @@ const here = sheets.findLastIndex((s) => path.startsWith(s.href) && (s.href !== 
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {description && <meta name="description" content={description} />}
-    <title>{title ? `${title} | System 85` : 'System 85: open, printable competition robots'}</title>
+    <title>{title ? `${title} | System 488` : 'System 488: open, printable competition robots'}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="sheet">
       <header>
-        <a class="brand" href="/"><img src="/brand/system85-blueprint-wordmark.svg" alt="System85 home" width="1297" height="306" /></a>
+        <a class="brand" href="/"><img src="/brand/system488-blueprint-wordmark.svg" alt="System488 home" width="1481" height="306" /></a>
         <nav aria-label="Main">
           {
             sheets.filter((s) => s.main).map((s) => (
@@ -39,7 +39,7 @@ const here = sheets.findLastIndex((s) => path.startsWith(s.href) && (s.href !== 
       </header>
       <main id="main"><slot /></main>
       <footer>
-        <div class="tb-logo"><img src="/brand/system85-blueprint-mark.svg" alt="" width="247" height="167" /></div>
+        <div class="tb-logo"><img src="/brand/system488-blueprint-mark.svg" alt="" width="362" height="167" /></div>
         <nav class="tb-index" aria-label="All pages">
           <ol>
             {
@@ -51,7 +51,7 @@ const here = sheets.findLastIndex((s) => path.startsWith(s.href) && (s.href !== 
         </nav>
         <div class="tb-who">
           <p>
-            System 85 is run by the <a href="https://www.jointheleague.org/">League of Amazing Programmers</a>, a
+            System 488 is run by the <a href="https://www.jointheleague.org/">League of Amazing Programmers</a>, a
             nonprofit that teaches kids to program.
           </p>
           <p>
@@ -60,7 +60,7 @@ const here = sheets.findLastIndex((s) => path.startsWith(s.href) && (s.href !== 
           </p>
         </div>
         <dl class="tb-cells">
-          <div><dt>Title</dt><dd>{title ?? 'System 85'}</dd></div>
+          <div><dt>Title</dt><dd>{title ?? 'System 488'}</dd></div>
           <div><dt>Sheet</dt><dd>{here >= 0 ? `${here + 1} of ${sheets.length}` : '–'}</dd></div>
           <div><dt>Units</dt><dd>mm</dd></div>
           <div><dt>Status</dt><dd>Mockup, 14 Dec 2026</dd></div>

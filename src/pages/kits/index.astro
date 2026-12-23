@@ -5,10 +5,10 @@ import KitCard from '../../components/KitCard.astro';
 const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Layout title="Kits" description="Start from the robot kit you have: Nezha, Cutebot Pro, XRP or SPIKE Prime, and the System 85 parts and builds for it.">
+<Layout title="Kits" description="Start from the robot kit you have: Nezha, Cutebot Pro, XRP or SPIKE Prime, and the System 488 parts and builds for it.">
   <div class="page-head">
     <h1>Kits</h1>
-    <p>Start from the kit you have. Each kit’s page shows what it is, how it connects to System 85, and the builds and parts made for it.</p>
+    <p>Start from the kit you have. Each kit’s page shows what it is, how it connects to System 488, and the builds and parts made for it.</p>
   </div>
   <section>
     <div class="cards">{kits.map((kit) => <KitCard {kit} />)}</div>

@@ -1,20 +1,20 @@
-# System 85 platforms and interconnects
+# System 488 platforms and interconnects
 
 Working notes, 15 December 2026. Companion to `hardware-options-2026-12.md`.
 
 This document does three things:
 
-1. Lists the robot platforms System 85 cares about, in three groups: current, maybe-future, and full DIY.
+1. Lists the robot platforms System 488 cares about, in three groups: current, maybe-future, and full DIY.
 2. Assesses how each platform exposes I2C and UART: connector, pin order, voltage.
-3. Proposes a System 85 standard for I2C and UART, the adapter set that follows from it, and a cross-reference for using one ecosystem's hardware on another.
+3. Proposes a System 488 standard for I2C and UART, the adapter set that follows from it, and a cross-reference for using one ecosystem's hardware on another.
 
 Items marked **(measure)** could not be confirmed from documentation and need a multimeter or a schematic before an adapter is built. Items marked **(from memory)** were not checked against a source on this date.
 
 ## Summary
 
 - **Almost everything is 3.3 V.** micro:bit boards, the XRP, the Nezha family, Pololu's RP2040 robots, the Raspberry Pi and LEGO's LPF2 ports all use 3.3 V logic. That means most adapters are passive connector converters. Level shifting is only needed for classic 5 V Arduinos, the mBot2's 5 V ports, 5 V Gravity or Grove ports, and a few 5 V sensors.
-- **I2C has a de facto standard: Qwiic / STEMMA QT.** JST-SH 4-pin, 1.0 mm pitch, 3.3 V, pin order GND, 3V3, SDA, SCL. The XRP, Pololu Zumo 2040 and Arduino Alvik already use it. Recommend System 85 adopt it unchanged.
-- **UART has no standard.** Every vendor does something different, and several do not expose a UART connector at all. System 85 has to define one. Recommendation below: the same JST-SH 4-pin connector and power pins as Qwiic, with TX and RX in the SDA and SCL positions, 3.3 V, and a series resistor on every TX line.
+- **I2C has a de facto standard: Qwiic / STEMMA QT.** JST-SH 4-pin, 1.0 mm pitch, 3.3 V, pin order GND, 3V3, SDA, SCL. The XRP, Pololu Zumo 2040 and Arduino Alvik already use it. Recommend System 488 adopt it unchanged.
+- **UART has no standard.** Every vendor does something different, and several do not expose a UART connector at all. System 488 has to define one. Recommendation below: the same JST-SH 4-pin connector and power pins as Qwiic, with TX and RX in the SDA and SCL positions, 3.3 V, and a series resistor on every TX line.
 - **Bus servos are a third bus**, not plain UART: one half-duplex signal wire plus servo-voltage power on a 3-pin connector. They need one dedicated adapter board.
 - **Two platforms cannot be bridged passively.** SPIKE Prime's ports speak LEGO's own device protocol over UART, so they need an active bridge with a microcontroller. The mBot2's expansion bus (mBuild) is undocumented at the pin level and runs at 5 V.
 
@@ -27,7 +27,7 @@ Items marked **(measure)** could not be confirmed from documentation and need a 
 | ELECFREAKS Cutebot | micro:bit | Entry robot, no encoders |
 | ELECFREAKS Smart Cutebot Pro | micro:bit | Entry robot with encoder motors and PID |
 | ELECFREAKS Nezha, Nezha Pro, Nezha ESP32 | micro:bit, or ESP32-S3 on the Nezha ESP32 | Building-system controller with RJ11 ports |
-| SparkFun XRP | RP2350 (RP2040 on the beta board) | Top-tier controller in a printed System 85 body |
+| SparkFun XRP | RP2350 (RP2040 on the beta board) | Top-tier controller in a printed System 488 body |
 | LEGO SPIKE Prime | LEGO hub | LEGO-native; discontinued, used only |
 
 ### Maybe-future
@@ -90,7 +90,7 @@ Notes:
 - **micro:bit serial.** The micro:bit has one hardware UART, shared with USB serial. Redirecting it to edge-connector pins gives a 3.3 V UART on whatever port carries those pins, at the cost of the USB console while it runs.
 - **LPF2 pinout.** Six contacts at 1.27 mm pitch in a LEGO-proprietary plug: M1 and M2 (motor power, PWM, battery voltage), GND, VCC (3.3 V), ID1 (hub to device), ID2 (device to hub). Smart devices use ID1/ID2 as a serial link; hub port speed is 115 kbaud.
 
-## 3. The proposed System 85 standard
+## 3. The proposed System 488 standard
 
 ### I2C: adopt Qwiic unchanged
 
@@ -99,15 +99,15 @@ Notes:
 - 3.3 V only, for power and logic.
 - Pull-ups live on the controller.
 
-Reasons: it is already on the top-tier controller (XRP), on Pololu's Zumo 2040 and the Arduino Alvik; cables and hundreds of sensors are off the shelf; and it is the choice already noted for System 85.
+Reasons: it is already on the top-tier controller (XRP), on Pololu's Zumo 2040 and the Arduino Alvik; cables and hundreds of sensors are off the shelf; and it is the choice already noted for System 488.
 
 The known weakness is the connector's size. JST-SH is small and fiddly for younger students. For that age band the practical answer is to keep the native connector on the robot (RJ11 on Nezha, headers on Cutebot) and adapt at the device end.
 
-### UART: define "S85 UART" on the same connector
+### UART: define "S488 UART" on the same connector
 
 No hobby standard exists, so this is a choice. Recommended:
 
-| Pin | Qwiic | S85 UART |
+| Pin | Qwiic | S488 UART |
 |---|---|---|
 | 1 | GND | GND |
 | 2 | 3V3 | 3V3 |
@@ -128,7 +128,7 @@ The alternative is Grove's HY2.0 connector, which already has a UART convention 
 
 ### Bus servos: a third bus with its own adapter
 
-Hiwonder and Feetech bus servos use a 3-pin connector carrying ground, servo power (6–12.6 V depending on model) and one half-duplex TTL signal. They cannot plug into an S85 UART port directly because:
+Hiwonder and Feetech bus servos use a 3-pin connector carrying ground, servo power (6–12.6 V depending on model) and one half-duplex TTL signal. They cannot plug into an S488 UART port directly because:
 
 - TX and RX must be merged onto one wire and TX released while the servo replies.
 - Servo power is far above 3.3 V and must come from its own supply.
@@ -147,7 +147,7 @@ Shift only when one side is 5 V. That means: classic Arduinos, the mBot2's ports
 
 Passive adapters are connector converters only. Active ones include level shifting or bus conversion.
 
-### I2C adapters (System 85 side is Qwiic)
+### I2C adapters (System 488 side is Qwiic)
 
 | ID | Far side | For | Type | Source |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ Passive adapters are connector converters only. Active ones include level shifti
 | I5 | REV JST-PH 4-pin | REV Expansion and Control Hubs | Passive | Make; REV pin order **(measure)** |
 | I6 | 5 V I2C (header, Grove or Gravity) | Arduino Uno-class, 5 V sensor ports | Active: level shifter | Buy a level-shifter breakout or make |
 
-### UART adapters (System 85 side is S85 UART)
+### UART adapters (System 488 side is S488 UART)
 
 | ID | Far side | For | Type | Source |
 |---|---|---|---|---|
@@ -197,7 +197,7 @@ Rows are the device you have. Columns are the robot you want to put it on. Cells
 | Grove I2C sensor | I3 + I1 | I3 + I2 | I3 | I3 + I4 | I3 + I1 | No | U7 bridge | I3 + I1 |
 | 5 V-only I2C sensor | I6 | I6 + I2 | I6 | Native on a 5 V port, else I6 | I6 | No | No | I6 |
 | Bus servo (Feetech, Hiwonder) | U1 + U5 | U2 + U5 | U5 | U4 + U5 | U1 + U5 | No | No | U5 |
-| UART device, 3.3 V (GPS, camera module, second controller) | U1 | U2 | Native on S85 UART | U4 | U1 | No | U7 bridge | U1 |
+| UART device, 3.3 V (GPS, camera module, second controller) | U1 | U2 | Native on S488 UART | U4 | U1 | No | U7 bridge | U1 |
 | Hiwonder 4-channel motor driver (I2C) | I1 | I2 | I1 | I4 | I1 | No | No | I1 |
 | TT or 520 encoder motor | Via a motor driver board | Via a motor driver board | Motor adapter, or a driver board | Via a driver board | Via a driver board | TT only, on its DC ports, no encoder | No | Via a driver board |
 | LEGO Powered Up motor or sensor | No | No | Bridge or a LEGO-port HAT | No | No | No | Native | Raspberry Pi Build HAT |
@@ -217,7 +217,7 @@ An adapter makes the electrical connection. The device still needs a driver in t
 - A Qwiic sensor on a micro:bit needs a MakeCode extension or MicroPython driver.
 - Bus servos need a protocol driver on every host.
 
-Each cross-reference cell that System 85 claims to support should link to a tested driver, not just an adapter.
+Each cross-reference cell that System 488 claims to support should link to a tested driver, not just an adapter.
 
 ## 6. What to measure before making boards
 
@@ -233,7 +233,7 @@ Each cross-reference cell that System 85 claims to support should link to a test
 
 ## 7. A card-slot standard: the micro:bit edge connector
 
-The idea: standardize the brain socket, not just the peripheral ports. Any controller that presents a micro:bit edge connector can drop into any System 85 robot that has the slot.
+The idea: standardize the brain socket, not just the peripheral ports. Any controller that presents a micro:bit edge connector can drop into any System 488 robot that has the slot.
 
 ### Why it is attractive
 
@@ -265,7 +265,7 @@ The idea: standardize the brain socket, not just the peripheral ports. Any contr
 
 ### Recommendation
 
-Adopt the micro:bit edge connector as the System 85 brain slot for the entry and mid tiers, with a written profile on top of the BBC pinout:
+Adopt the micro:bit edge connector as the System 488 brain slot for the entry and mid tiers, with a written profile on top of the BBC pinout:
 
 1. **Power:** the carrier supplies 3.3 V to the card on the 3V pad; state a minimum current the carrier must provide.
 2. **I2C:** P19 (SCL) and P20 (SDA), pull-ups on the carrier.
@@ -276,9 +276,9 @@ Adopt the micro:bit edge connector as the System 85 brain slot for the entry and
 Two pieces of hardware follow from that:
 
 - **A card adapter** for bare controllers (Pico, Pico 2, ESP32 dev boards). Buy the existing Pico adapters first and test them on the Cutebot Pro and Nezha before designing one.
-- **A slot hub**: an edge socket on a System 85 mounting plate with Qwiic, S85 UART, servo headers and a battery input. This is the board that lets a DIY builder start from any card. Edge-connector breakout boards already exist and can serve as the first prototype.
+- **A slot hub**: an edge socket on a System 488 mounting plate with Qwiic, S488 UART, servo headers and a battery input. This is the board that lets a DIY builder start from any card. Edge-connector breakout boards already exist and can serve as the first prototype.
 
-The top tier keeps its own form factor. An XRP-based robot and a slot-based robot share peripherals through the Qwiic and S85 UART adapters in section 4, not through the brain socket.
+The top tier keeps its own form factor. An XRP-based robot and a slot-based robot share peripherals through the Qwiic and S488 UART adapters in section 4, not through the brain socket.
 
 ### To check
 
