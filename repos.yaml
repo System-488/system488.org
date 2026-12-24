@@ -1,0 +1,32 @@
+# The repositories the site is built from. scripts/repos.py clones each one into
+# .repos/ and imports every part, build, technique and kit in it.
+#
+#   name    its folder in .repos/, and its name in catalog messages
+#   url     where it is published; pages link to files there
+#   local   clone it from this folder instead, until it is published at url.
+#           The site can't be deployed while any repository has this.
+#   branch  main unless this says otherwise
+#
+# repos.lock.yaml holds the version of each one. `npm run update` moves them.
+repos:
+  - name: geared-gripper
+    url: https://github.com/System-488/geared-gripper
+    local: ../parts/geared-gripper
+  - name: nezha
+    url: https://github.com/System-488/nezha
+    local: ../parts/nezha
+  - name: frames-and-brackets
+    url: https://github.com/System-488/frames-and-brackets
+    local: ../parts/frames-and-brackets
+  - name: cameras-and-sensors
+    url: https://github.com/System-488/cameras-and-sensors
+    local: ../parts/cameras-and-sensors
+  - name: doodads
+    url: https://github.com/System-488/doodads
+    local: ../parts/doodads
+  - name: cutebot-pro
+    url: https://github.com/System-488/cutebot-pro
+    local: ../builds/cutebot-pro
+  - name: nezha-gripper
+    url: https://github.com/System-488/nezha-gripper
+    local: ../builds/nezha-gripper

@@ -1,8 +1,14 @@
 // @ts-check
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
+
+// Written by scripts/repos.py, from catalog.yaml.
+const generated = new URL('./src/generated/site.json', import.meta.url);
+if (!existsSync(generated)) throw new Error('Nothing imported yet: run npm run import');
+const { redirects } = JSON.parse(readFileSync(generated, 'utf8'));
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,6 +24,7 @@ export default defineConfig({
   redirects: {
     '/notes': '/techniques',
     '/notes/[id]': '/techniques/[id]',
+    ...redirects,
   },
   security: {
     // Hosts trusted from the proxy's forwarded headers, so Astro.url is right

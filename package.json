@@ -7,12 +7,15 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build",
+    "import": "scripts/repos.py import",
+    "update": "scripts/repos.py update",
+    "dev": "scripts/repos.py import --working && astro dev",
+    "build": "scripts/repos.py import && npm run build:site",
+    "build:site": "astro check && astro build",
     "preview": "astro preview",
     "start": "node ./dist/server/entry.mjs",
     "astro": "astro",
-    "docker:local": "docker compose up --build",
+    "docker:local": "scripts/repos.py import && docker compose up --build",
     "deploy": "scripts/deploy.sh"
   },
   "dependencies": {

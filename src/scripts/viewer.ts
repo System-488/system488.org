@@ -1,7 +1,7 @@
-// The 3D view of a part or build, drawn like the pictures from scripts/draw-parts.py:
+// The 3D view of a part or build, drawn like the pictures from scripts/drawings.py:
 // each piece in its colour, shaded by which way its faces turn, with darker edges and
 // an ink outline. Pointing at a piece highlights it and its table row; clicking keeps
-// it highlighted. Models come from scripts/draw-parts.py (see pack there).
+// it highlighted. Models come from scripts/drawings.py (see pack there).
 import {
   BufferAttribute, BufferGeometry, DoubleSide, InstancedBufferAttribute, InstancedBufferGeometry,
   LinearFilter, Mesh, NearestFilter, OrthographicCamera, PlaneGeometry, Scene,
@@ -131,7 +131,7 @@ const edgeMaterial = (width: number, ink: Vector3, size: { value: Vector2 }, lif
       }`,
   });
 
-// The light is over the viewer's left shoulder, as in draw-parts.py (LIGHT, shade).
+// The light is over the viewer's left shoulder, as in drawings.py (LIGHT, shade).
 const faceMaterial = (color: Vector3) =>
   new ShaderMaterial({
     uniforms: { color: { value: color }, glow: { value: 0 } },

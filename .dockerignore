@@ -10,3 +10,4 @@ config
 docs
 docker-*.yml
 scripts
+.repos

@@ -6,6 +6,7 @@ import BuildCard from '../components/BuildCard.astro';
 import KitCard from '../components/KitCard.astro';
 import GridFigure from '../components/GridFigure.astro';
 import { donate } from '../sheets';
+import site from '../generated/site.json';
 
 const builds = (await getCollection('builds')).sort((a, b) => a.data.order - b.data.order);
 const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.order);
@@ -22,7 +23,7 @@ const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.
       </div>
     </div>
     <figure>
-      <Drawing name="cutebot-pro-caged" eager alt="Line drawing of a small two-wheeled robot inside a printed cage covered in pin holes" />
+      <Drawing name={site.home.hero} eager alt="Line drawing of a small two-wheeled robot inside a printed cage covered in pin holes" />
       <figcaption>A Cutebot Pro, which you buy, inside a cage, which you print in one piece.</figcaption>
     </figure>
   </section>
@@ -57,12 +58,12 @@ const kits = (await getCollection('kits')).sort((a, b) => a.data.order - b.data.
       </div>
       <div>
         <h3>Your AI reads the rules and draws it</h3>
-        <Drawing name="huskylens-tray" alt="Line drawing of a camera tray with a column of pin holes on each side" />
+        <Drawing name={site.home.example} alt="Line drawing of a camera tray with a column of pin holes on each side" />
       </div>
       <div>
         <h3>You print it</h3>
         <p>One print, back face down, no supports. Drop the camera in, add two screws and pin it to the robot.</p>
-        <p class="more"><a href="/parts/huskylens-tray/">See this part</a></p>
+        <p class="more"><a href={`/parts/${site.home.example}/`}>See this part</a></p>
       </div>
     </div>
     <p class="more"><a href="/make/">How to make parts with AI</a></p>

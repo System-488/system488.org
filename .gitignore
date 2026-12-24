@@ -12,3 +12,8 @@ dist/
 .DS_Store
 
 __pycache__/
+
+# Made by scripts/repos.py from the repositories in repos.yaml
+.repos/
+src/generated/
+public/items/

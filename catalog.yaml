@@ -1,0 +1,39 @@
+# How the site lays out what it imports. Each list is the order of a page. Anything
+# imported that isn't listed goes at the end, so a new item shows up without a
+# change here. A name here that no repository has is an error.
+
+kits: [nezha, cutebot-pro, xrp, spike-prime]
+
+builds: [cutebot-pro-cute-cage, nezha-gripper, xrp-body]
+
+# within each group on the parts page (robots, grippers, cameras, frames)
+parts:
+  - two-plate-gripper
+  - cutebot-pro-gripper
+  - nezha-motor-gripper
+  - standard-servo-gripper
+  - gripper-jaws
+  - cutebot-pro-cage
+  - cute-cage
+  - nezha-brick-cage
+  - cable-staple
+  - tilt-table
+  - tilt-pan-9g
+  - huskylens-tray
+  - line-follower-tray
+  - raspberry-pi-frame
+  - usb-battery-frame
+  - l-bracket
+  - caster-drop-plate
+  - tt-motor-case
+
+techniques: [tapered-holes, corner-holes, gripper-pins, wall-thickness]
+
+# the drawings on the front page
+home:
+  hero: cutebot-pro-cute-cage
+  example: huskylens-tray
+
+# pages that moved
+redirects:
+  /parts/gripper: /parts/two-plate-gripper

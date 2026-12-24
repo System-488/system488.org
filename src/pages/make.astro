@@ -2,11 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import Tbd from '../components/Tbd.astro';
 const tree = `my-robot/
-  system488.yaml    what this is, and what it needs
-  DESIGN.md        each part's job, and prompts
-  code/            the robot's program
-  parts/           3D files, or links to them
-  bom.csv          what to buy and what to print`;
+  system488.yaml    what the repository is
+  builds/my-robot/
+    system488.yaml  what to buy and what to print
+    README.md       its page
+    DESIGN.md       each part's job, and prompts
+    code/           the robot's program
+  parts/            the printed parts, a folder each`;
 ---
 
 <Layout title="Make" description="How to design System 488 parts with AI, and how to package a robot so others can build it.">
@@ -49,6 +51,7 @@ const tree = `my-robot/
       <p>A build is one folder, usually a GitHub repository. It holds enough that someone else, or their AI, can make the same robot.</p>
       <p>If a 3D file goes missing, an AI should be able to make it again from the description. That is why the description matters more than the file.</p>
       <p><Tbd>File names are a proposal</Tbd></p>
+      <p><a href="/share/">Check it and share it</a></p>
     </div>
     <pre>{tree}</pre>
   </section>

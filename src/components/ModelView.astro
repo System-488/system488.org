@@ -11,9 +11,9 @@ interface Props {
   caption?: string;
 }
 const { name, title, callouts = [], caption } = Astro.props;
-const files = import.meta.glob<string>('../models/*.mesh', { query: '?url', import: 'default', eager: true });
-const model = name && files[`../models/${name}.mesh`];
-if (name && !model) throw new Error(`No model called ${name}: run scripts/draw-parts.py`);
+const files = import.meta.glob<string>('../generated/models/*.mesh', { query: '?url', import: 'default', eager: true });
+const model = name && files[`../generated/models/${name}.mesh`];
+if (name && !model) throw new Error(`No model called ${name}: run npm run import`);
 ---
 
 {!name && (

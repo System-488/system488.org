@@ -4,20 +4,20 @@ import Layout from '../../layouts/Layout.astro';
 import ModelView from '../../components/ModelView.astro';
 import Views from '../../components/Views.astro';
 import Tbd from '../../components/Tbd.astro';
-import index from '../../drawings/index.json';
+import index from '../../generated/drawings/index.json';
 
 export async function getStaticPaths() {
   return (await getCollection('parts')).map((part) => ({ params: { id: part.id }, props: { part } }));
 }
 const { part } = Astro.props;
-const { title, summary, status, facts, hardware, prints, pieces, source } = part.data;
+const { title, summary, status, facts, hardware, prints, pieces, source, design } = part.data;
 const { Content } = await render(part);
 const techniques = (await getCollection('techniques')).filter((t) => t.data.parts.some((p) => p.id === part.id));
 const kits = await getEntries(part.data.kits);
 const assembly = part.data.kind === 'assembly';
 
 const numbered = pieces.length > 1 ? pieces : [];
-const size = (index as unknown as Record<string, { size: number[] }>)[part.id].size.join(' × ');
+const size = (index as unknown as Record<string, { size?: number[] }>)[part.id].size?.join(' × ');
 ---
 
 <Layout {title} description={summary}>
@@ -43,7 +43,7 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
         )
       }
       <dl class="spec">
-        <div><dt>Overall</dt><dd>{size} mm</dd></div>
+        {size && <div><dt>Overall</dt><dd>{size} mm</dd></div>}
         <div><dt>Kits</dt><dd>{kits.length ? kits.map((k, i) => <>{i > 0 && ', '}<a href={`/kits/${k.id}/`}>{k.data.title}</a></>) : 'Any'}</dd></div>
         {facts.filter((f) => f.label !== 'Size').map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
       </dl>
@@ -61,12 +61,21 @@ const size = (index as unknown as Record<string, { size: number[] }>)[part.id].s
       <h2>Files to print</h2>
       <table>
         <thead><tr><th>File</th><th>Notes</th></tr></thead>
-        <tbody>{prints.map((p) => <tr><td>{p.title}</td><td>{[p.set, p.note].filter(Boolean).join('. ')}</td></tr>)}</tbody>
+        <tbody>{prints.map((p) => (
+          <tr>
+            <td>{p.part ? <a href={`/parts/${p.part.id}/`}>{p.title}</a> : <a href={p.files[0].url}>{p.title}</a>}</td>
+            <td>{[p.set, p.count > 1 && `Print ${p.count}`, p.note].filter(Boolean).join('. ')}</td>
+          </tr>
+        ))}</tbody>
       </table>
       <h2>Also needed</h2>
       <ul>{hardware.map((h) => <li>{h}</li>)}</ul>
       <h2>Design description and prompts</h2>
-      <p><Tbd>What the part must do, its constraints, and what we asked the AI</Tbd></p>
+      {design ? (
+        <p><a href={design}>What it must do, what we measured and how it was designed</a></p>
+      ) : (
+        <p><Tbd>What the part must do, its constraints, and what we asked the AI</Tbd></p>
+      )}
       {techniques.length > 0 && <h2>Techniques</h2>}
       {techniques.map((t) => <p><a href={`/techniques/${t.id}/`}>{t.data.title}</a></p>)}
     </div>

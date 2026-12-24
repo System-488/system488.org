@@ -7,30 +7,47 @@ System 85, at system85.org, until December 2026.
 
 ```bash
 npm install
-npm run dev       # dev server on http://localhost:4321
-npm run build     # type check, then build to dist/
+npm run dev       # import the repositories as they are now, then a dev server on http://localhost:4321
+npm run build     # import the locked versions, type check, then build to dist/
 npm start         # run the built site
+npm run update    # move to the newest version of every repository, and import
 ```
+
+Importing needs `uv` and `git`.
 
 ## Content
 
-Kits, builds, parts and techniques are Markdown files in [src/content/](src/content/);
-[src/content.config.ts](src/content.config.ts) lists their fields. Text in a dashed
-box (`<Tbd>`) is still to be written or decided.
+The kits, builds, parts and techniques are not in this repository. They are imported
+from the repositories listed in [repos.yaml](repos.yaml):
 
-The drawings (edges as SVG, the pieces in colour as WebP) are generated from the 3D models in
-[cad-cam-models](https://github.com/League-Robotics/cad-cam-models), and committed.
-The same script writes the models for the 3D view on each part page to
-[src/models/](src/models/). [src/scripts/viewer.ts](src/scripts/viewer.ts) draws them;
-the drawing shows until the view loads, or if the browser can't run it.
-To redraw them (needs `uv` and OpenSCAD):
+| File | What |
+|---|---|
+| [repos.yaml](repos.yaml) | Which repositories the site is built from |
+| `repos.lock.yaml` | The version of each one. `npm run update` moves them; commit the change to approve it |
+| [catalog.yaml](catalog.yaml) | How the site lays out what it imports: page order, the front page's drawings, redirects |
+| [scripts/repos.py](scripts/repos.py) | Clones the repositories into `.repos/`, checks them and imports them |
+| [scripts/drawings.py](scripts/drawings.py) | Draws each item from its STL files: SVG edges, WebP colour, and the mesh for the 3D view |
+| [public/tools/check.py](public/tools/check.py) | Says whether a repository can be imported, and what the site would take from it |
+| [public/tools/render.py](public/tools/render.py) | Makes an item's STL files again from its OpenSCAD sources |
+| [src/placeholders/](src/placeholders/) | The pages for kits that nobody has a repository for yet: XRP and SPIKE Prime |
+
+The import writes `src/generated/` and `public/items/`. Git ignores both, so change the
+repository a page comes from, never the generated files. Drawings are kept in
+`.repos/.cache/`, and only the items whose models changed are drawn again.
+
+To work on a repository and see it on the site, set its `local` folder in `repos.yaml`
+and run `npm run dev`. Run `scripts/repos.py import --working` again after each change.
+
+Contributors check their own repository with the same tool the import uses:
 
 ```bash
-scripts/draw-parts.py ~/src/cad-cam-models             # all of them
-scripts/draw-parts.py ~/src/cad-cam-models tilt-table  # one part
+uv run https://system488.org/tools/check.py
 ```
 
-To add a part, add its name to `PARTS` in that script too.
+[scripts/test_check.py](scripts/test_check.py) tests it. The package format is in
+[system488-spec](https://github.com/System-488/system488-spec/blob/main/packages/package-format.md);
+[src/content.config.ts](src/content.config.ts) lists the fields of the imported pages.
+Text in a dashed box (`<Tbd>`) is still to be written or decided.
 
 ## Static and dynamic pages
 
@@ -55,7 +72,9 @@ npm run docker:local    # optional: try the production image on http://localhost
 npm run deploy          # build on swarm1 and update the stack
 ```
 
-This needs a Docker context named `swarm1`. Only committed files are built. Images are tagged with the commit
+This needs a Docker context named `swarm1`. It imports the versions in `repos.lock.yaml` first, and
+stops if any repository still has `local` in `repos.yaml`, because links to its files would not
+work. Only committed files and the import are built. Images are tagged with the commit
 date and hash. To go back to the previous version:
 
 ```bash

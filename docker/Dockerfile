@@ -8,7 +8,8 @@ RUN npm ci
 
 FROM deps AS builder
 COPY . .
-RUN npm run build
+# src/generated is imported before the image is built: see scripts/deploy.sh
+RUN npm run build:site
 
 FROM deps AS prod-deps
 RUN npm prune --omit=dev

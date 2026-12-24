@@ -1,18 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Tbd from '../components/Tbd.astro';
-const manifest = `# system488.yaml
-kind: part            # or build
+const files = `my-robot/
+  system488.yaml     its licence
+  parts/tray/
+    system488.yaml   what to print
+    README.md        the page
+    DESIGN.md        your prompts
+    src/  stl/       the 3D files
+  builds/my-robot/   a whole robot
+  techniques/trick/  how you did it`;
+const manifest = `system488: 1
+kind: part
 title: HuskyLens tray
-standard: draft
-connects:
-  - pin holes, 5 tall, both sides
-buy:
-  - 2 M3 x 8 screws
-print:
-  - { file: tray.stl, count: 1, supports: none }
-competitions: []
-licence: CC0-1.0`;
+summary: Holds a HuskyLens camera.
+status: draft
+group: cameras
+hardware:
+  - { item: M3 x 8 screws, count: 2 }
+prints:
+  - { title: Tray, stl: [stl/tray.stl] }`;
 ---
 
 <Layout title="Share" description="Tag your GitHub project system488 and it can be listed here.">
@@ -23,17 +30,32 @@ licence: CC0-1.0`;
   <section>
     <div class="three">
       <div><h3>Add the tag</h3><p>On your repository’s page, open the settings next to About and add the topic <code>system488</code>.</p></div>
-      <div><h3>Describe it</h3><p>Add a <code>system488.yaml</code> file that says what the project is, what it connects to and what to print.</p></div>
+      <div><h3>Describe it</h3><p>Give each part, robot or technique a folder with a <code>system488.yaml</code> file and a <code>README.md</code>. Then run the check below.</p></div>
       <div><h3>We check it</h3><p>Children use this site, so a person looks at every project before it is listed. <Tbd>who, and how often</Tbd></p></div>
     </div>
   </section>
   <section class="split">
     <div class="flow">
-      <h2>The description file</h2>
-      <p>This is what the site reads to list your project. Your files stay in your repository, and we link to them.</p>
+      <h2>What goes in the repository</h2>
+      <p>Each folder with a <code>system488.yaml</code> file becomes a page. The <code>README.md</code> beside it is the page’s text. Your files stay in your repository, and we link to them.</p>
       <p><Tbd>Field names are a proposal</Tbd></p>
     </div>
+    <pre>{files}</pre>
+  </section>
+  <section class="split">
+    <div class="flow">
+      <h2>One part’s description</h2>
+      <p>This says what the part is, what else it needs and what to print. The kind can also be assembly, build, technique or bought. Its status is draft until someone prints it and it fits.</p>
+    </div>
     <pre>{manifest}</pre>
+  </section>
+  <section class="split">
+    <div class="flow">
+      <h2>Check it before you send it</h2>
+      <p>Run this in your repository’s folder. It lists what we can import, what the page would show, and what to fix. It needs <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+      <p>It is the same check the site runs, so if it passes, we can import it.</p>
+    </div>
+    <pre>uv run https://system488.org/tools/check.py</pre>
   </section>
   <section class="flow">
     <h2>What helps other people most</h2>

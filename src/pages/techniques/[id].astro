@@ -2,13 +2,12 @@
 import { getCollection, getEntries, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Drawing from '../../components/Drawing.astro';
-import HoleSection from '../../components/HoleSection.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('techniques')).map((technique) => ({ params: { id: technique.id }, props: { technique } }));
 }
 const { technique } = Astro.props;
-const { title, summary } = technique.data;
+const { title, summary, picture } = technique.data;
 const { Content } = await render(technique);
 const [parts, builds, kits] = await Promise.all([
   getEntries(technique.data.parts),
@@ -32,6 +31,6 @@ const used = [
       <Content />
       {used.length > 0 && <p>Used in: {used.map((u, i) => <>{i > 0 && ', '}<a href={u.href}>{u.title}</a></>)}</p>}
     </div>
-    {technique.id === 'tapered-holes' ? <HoleSection /> : parts[0] && <Drawing name={parts[0].id} alt={`The ${parts[0].data.title.toLowerCase()}`} />}
+    {picture ? <img src={picture} alt={title} /> : parts[0] && <Drawing name={parts[0].id} alt={`The ${parts[0].data.title.toLowerCase()}`} />}
   </section>
 </Layout>
