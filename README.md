@@ -73,7 +73,7 @@ npm run deploy          # build on swarm1 and update the stack
 ```
 
 This needs a Docker context named `swarm1`. It imports the versions in `repos.lock.yaml` first, and
-stops if any repository is private, because visitors could not open the links to its files. Only committed files and the import are built. Images are tagged with the commit
+warns if any repository is private, because visitors can't open the links to its files. Only committed files and the import are built. Images are tagged with the commit
 date and hash. To go back to the previous version:
 
 ```bash

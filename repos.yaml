@@ -2,9 +2,8 @@
 # .repos/ and imports every part, build, technique and kit in it.
 #
 #   name    its folder in .repos/, and its name in catalog messages
-#   url     where it is cloned from; pages link to files there. A private one can
-#           be imported by anyone who can read it, but not deployed: visitors
-#           couldn't open the links.
+#   url     where it is cloned from; pages link to files there. A private one
+#           works too, if you can read it, but visitors can't open those links.
 #   local   your own copy, if you have one. Only `npm run dev` uses it, to show
 #           work that isn't pushed yet.
 #   branch  main unless this says otherwise

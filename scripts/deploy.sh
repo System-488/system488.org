@@ -11,7 +11,7 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   exit 1
 fi
 
-scripts/repos.py deployable
+scripts/repos.py private
 scripts/repos.py import
 
 IMAGE_TAG="$(git show -s --format=%cd --date=format:%Y%m%d)-$(git rev-parse --short HEAD)"

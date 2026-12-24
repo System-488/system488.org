@@ -8,7 +8,7 @@
     scripts/repos.py import             check out the versions in repos.lock.yaml, and import them
     scripts/repos.py import --working   import the `local` folders as they are now, commits or not
     scripts/repos.py update [name ...]  move to the newest version of all or some of them, and import
-    scripts/repos.py deployable         fail if visitors can't open any of the repositories
+    scripts/repos.py private            warn about the repositories visitors can't open
 
 The repositories are cloned into .repos/. The import checks each one with
 public/tools/check.py, the same check contributors run, and stops if anything in
@@ -356,16 +356,16 @@ def main():
     sub = a.add_subparsers(dest="command", required=True)
     sub.add_parser("import").add_argument("--working", action="store_true")
     sub.add_parser("update").add_argument("names", nargs="*")
-    sub.add_parser("deployable")
+    sub.add_parser("private")
     args = a.parse_args()
     repos = manifest()
     lock = (yaml.safe_load(LOCK.read_text()) if LOCK.exists() else None) or {}
 
-    if args.command == "deployable":
+    if args.command == "private":
         closed = [r["url"] for r in repos if not is_public(r)]
         if closed:
-            sys.exit("Visitors can't open these repositories, so the site's links to their files would not work:\n  "
-                     + "\n  ".join(closed) + "\nMake them public first.")
+            print("Warning: visitors can't open these repositories, so the site's links to their files won't work for them:\n  "
+                  + "\n  ".join(closed), file=sys.stderr)
         return
     if args.command == "import" and args.working:
         folders = {r["name"]: (ROOT / r["local"]).resolve() for r in repos if r.get("local")}
