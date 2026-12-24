@@ -25,10 +25,8 @@ from the repositories listed in [repos.yaml](repos.yaml):
 | [repos.yaml](repos.yaml) | Which repositories the site is built from |
 | `repos.lock.yaml` | The version of each one. `npm run update` moves them; commit the change to approve it |
 | [catalog.yaml](catalog.yaml) | How the site lays out what it imports: page order, the front page's drawings, redirects |
-| [scripts/repos.py](scripts/repos.py) | Clones the repositories into `.repos/`, checks them and imports them |
-| [scripts/drawings.py](scripts/drawings.py) | Draws each item from its STL files: SVG edges, WebP colour, and the mesh for the 3D view |
-| [public/tools/check.py](public/tools/check.py) | Says whether a repository can be imported, and what the site would take from it |
-| [public/tools/render.py](public/tools/render.py) | Makes an item's STL files again from its OpenSCAD sources |
+| [scripts/s488](scripts/s488) | Runs [s488util](https://github.com/System-488/s488util), which clones the repositories into `.repos/`, checks them, draws them and imports them |
+| [public/tools/](public/tools/) | `check.py` and `render.py`, which run s488util's `check` and `render` from an address on the site |
 | [src/placeholders/](src/placeholders/) | The pages for kits that nobody has a repository for yet: XRP and SPIKE Prime |
 
 The import writes `src/generated/` and `public/items/`. Git ignores both, so change the
@@ -36,15 +34,17 @@ repository a page comes from, never the generated files. Drawings are kept in
 `.repos/.cache/`, and only the items whose models changed are drawn again.
 
 To work on a repository and see it on the site, set its `local` folder in `repos.yaml`
-and run `npm run dev`. Run `scripts/repos.py import --working` again after each change.
+and run `npm run dev`. Run `scripts/s488 site import --working` again after each change.
 
 Contributors check their own repository with the same tool the import uses:
 
 ```bash
-uv run https://system488.org/tools/check.py
+uvx --from git+https://github.com/System-488/s488util s488 check
 ```
 
-[scripts/test_check.py](scripts/test_check.py) tests it. The package format is in
+All the Python the site uses is in s488util, and so is the 3D view. To try a change to
+them here, set `S488UTIL` to your copy: `S488UTIL=../s488util npm run dev`. To move to a
+new version, change `VERSION` in [scripts/s488](scripts/s488). The package format is in
 [system488-spec](https://github.com/System-488/system488-spec/blob/main/packages/package-format.md);
 [src/content.config.ts](src/content.config.ts) lists the fields of the imported pages.
 Text in a dashed box (`<Tbd>`) is still to be written or decided.

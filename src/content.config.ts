@@ -2,7 +2,7 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// scripts/repos.py writes these from the repositories in repos.yaml.
+// scripts/s488 writes these from the repositories in repos.yaml.
 const from = (section: string) => glob({ pattern: '*.md', base: `./src/generated/${section}` });
 const link = {
   // the repository it came from, and its folder there; placeholders have neither

@@ -1,4 +1,4 @@
-# The repositories the site is built from. scripts/repos.py clones each one into
+# The repositories the site is built from. scripts/s488 clones each one into
 # .repos/ and imports every part, build, technique and kit in it.
 #
 #   name    its folder in .repos/, and its name in catalog messages

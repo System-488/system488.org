@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Run the s488 tools (https://github.com/System-488/s488util) on this site, at the
+# version below, in their own environment. To try changes to the tools before they are
+# released, set S488UTIL to your copy of that repository:
+#
+#     S488UTIL=../s488util npm run dev
+set -euo pipefail
+VERSION=v0.1.0
+cd "$(dirname "$0")/.."
+if [ -n "${S488UTIL:-}" ]; then
+  exec uv run --project "$S488UTIL" s488 "$@"
+fi
+exec uvx --from "git+https://github.com/System-488/s488util@$VERSION" s488 "$@"

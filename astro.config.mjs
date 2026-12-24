@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
-// Written by scripts/repos.py, from catalog.yaml.
+// Written by scripts/s488, from catalog.yaml.
 const generated = new URL('./src/generated/site.json', import.meta.url);
 if (!existsSync(generated)) throw new Error('Nothing imported yet: run npm run import');
 const { redirects } = JSON.parse(readFileSync(generated, 'utf8'));

@@ -11,8 +11,8 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   exit 1
 fi
 
-scripts/repos.py private
-scripts/repos.py import
+scripts/s488 site private
+scripts/s488 site import
 
 IMAGE_TAG="$(git show -s --format=%cd --date=format:%Y%m%d)-$(git rev-parse --short HEAD)"
 export IMAGE_TAG

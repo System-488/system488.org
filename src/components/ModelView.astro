@@ -41,6 +41,9 @@ if (name && !model) throw new Error(`No model called ${name}: run npm run import
 )}
 
 <script>
+  // The 3D view from s488util, which the import puts there. It sets window.s488.
+  import viewer from '../generated/viewer.js?url';
+
   customElements.define(
     'model-view',
     class extends HTMLElement {
@@ -48,8 +51,8 @@ if (name && !model) throw new Error(`No model called ${name}: run npm run import
         // If anything here fails, the drawing stays, with its numbers.
         this.classList.add('loading');
         try {
-          const { start } = await import('../scripts/viewer');
-          await start(this);
+          await import(/* @vite-ignore */ viewer);
+          await (window as any).s488.start(this);
         } catch (e) {
           console.warn('3D view not available:', e);
         }
