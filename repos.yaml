@@ -2,9 +2,11 @@
 # .repos/ and imports every part, build, technique and kit in it.
 #
 #   name    its folder in .repos/, and its name in catalog messages
-#   url     where it is published; pages link to files there
-#   local   clone it from this folder instead, until it is published at url.
-#           The site can't be deployed while any repository has this.
+#   url     where it is cloned from; pages link to files there. A private one can
+#           be imported by anyone who can read it, but not deployed: visitors
+#           couldn't open the links.
+#   local   your own copy, if you have one. Only `npm run dev` uses it, to show
+#           work that isn't pushed yet.
 #   branch  main unless this says otherwise
 #
 # repos.lock.yaml holds the version of each one. `npm run update` moves them.

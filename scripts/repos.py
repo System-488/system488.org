@@ -8,7 +8,7 @@
     scripts/repos.py import             check out the versions in repos.lock.yaml, and import them
     scripts/repos.py import --working   import the `local` folders as they are now, commits or not
     scripts/repos.py update [name ...]  move to the newest version of all or some of them, and import
-    scripts/repos.py deployable         fail if the site can't be deployed from these repositories
+    scripts/repos.py deployable         fail if visitors can't open any of the repositories
 
 The repositories are cloned into .repos/. The import checks each one with
 public/tools/check.py, the same check contributors run, and stops if anything in
@@ -70,7 +70,7 @@ def manifest() -> list[dict]:
 def fetch(r: dict, commit: str | None) -> tuple[Path, str]:
     """Clone or update a repository in .repos/, at `commit` or the newest one."""
     d = REPOS / r["name"]
-    where = str((ROOT / r["local"]).resolve()) if r.get("local") else r["url"]
+    where = r["url"]
     branch = r.get("branch", "main")
     if not (d / ".git").exists():
         REPOS.mkdir(exist_ok=True)
@@ -83,6 +83,13 @@ def fetch(r: dict, commit: str | None) -> tuple[Path, str]:
     git("checkout", "--quiet", "--force", "--detach", commit, cwd=d)
     git("clean", "--quiet", "-ffdx", cwd=d)
     return d, commit
+
+
+def is_public(r: dict) -> bool:
+    """Whether someone who isn't signed in to GitHub can read a repository."""
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "", "SSH_ASKPASS": "",
+           "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}      # so no saved login is used
+    return not subprocess.run(["git", "ls-remote", "--quiet", "--", r["url"], "HEAD"], cwd="/", env=env, capture_output=True).returncode
 
 
 # --- drawing -----------------------------------------------------------------
@@ -355,10 +362,10 @@ def main():
     lock = (yaml.safe_load(LOCK.read_text()) if LOCK.exists() else None) or {}
 
     if args.command == "deployable":
-        local = [r["name"] for r in repos if r.get("local")]
-        if local:
-            sys.exit("These repositories are only on this computer, so links to their files would not work:\n  "
-                     + "\n  ".join(local) + "\nPublish them, then take `local` out of repos.yaml.")
+        closed = [r["url"] for r in repos if not is_public(r)]
+        if closed:
+            sys.exit("Visitors can't open these repositories, so the site's links to their files would not work:\n  "
+                     + "\n  ".join(closed) + "\nMake them public first.")
         return
     if args.command == "import" and args.working:
         folders = {r["name"]: (ROOT / r["local"]).resolve() for r in repos if r.get("local")}

@@ -7,8 +7,8 @@ System 85, at system85.org, until December 2026.
 
 ```bash
 npm install
-npm run dev       # import the repositories as they are now, then a dev server on http://localhost:4321
-npm run build     # import the locked versions, type check, then build to dist/
+npm run dev       # import your `local` copies as they are now, then a dev server on http://localhost:4321
+npm run build     # import the locked versions from GitHub, type check, then build to dist/
 npm start         # run the built site
 npm run update    # move to the newest version of every repository, and import
 ```
@@ -73,8 +73,7 @@ npm run deploy          # build on swarm1 and update the stack
 ```
 
 This needs a Docker context named `swarm1`. It imports the versions in `repos.lock.yaml` first, and
-stops if any repository still has `local` in `repos.yaml`, because links to its files would not
-work. Only committed files and the import are built. Images are tagged with the commit
+stops if any repository is private, because visitors could not open the links to its files. Only committed files and the import are built. Images are tagged with the commit
 date and hash. To go back to the previous version:
 
 ```bash
